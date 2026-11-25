@@ -7,11 +7,9 @@
       "maxDuration": 300
     }
   },
-  "rewrites": [
-    { "source": "/ai-upfront", "destination": "/ai-news/index.html" },
-    { "source": "/ai-upfront/", "destination": "/ai-news/index.html" }
-  ],
   "redirects": [
+    { "source": "/ai-upfront", "destination": "https://aiupfront.drerinjacques.com", "permanent": false },
+    { "source": "/ai-upfront/", "destination": "https://aiupfront.drerinjacques.com", "permanent": false },
     { "source": "/ai-news", "destination": "/ai-upfront", "permanent": true },
     { "source": "/ai-news/", "destination": "/ai-upfront", "permanent": true },
     { "source": "/leveraging-ai", "destination": "/work-with-me/", "permanent": true },
