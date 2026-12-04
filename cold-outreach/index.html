@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Do Things That Don't Scale · Leveraging AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1A2E; --navy2:#1a3658; --yellow:#FFD93D; --yellow-dark:#E8C12B;
+    --teal:#0DB4DB; --teal-dark:#0A8FAF; --cream:#FAF6EC; --text:#0B1A2E;
+    --soft:#4A5568; --faint:#718096; --line:#E2E8F0; --red:#C0392B;
+    --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --mono:ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#fff;color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+  section{padding:52px 0;border-top:1px solid var(--line);}
+  section.hero{border-top:none;padding:40px 0 40px;}
+  section.cream{background:var(--cream);border-top:none;}
+  .brand{padding:22px 0 0;font-weight:800;letter-spacing:.02em;font-size:1rem;color:var(--navy);}
+  .brand b{color:var(--teal-dark);}
+  .step{color:var(--teal-dark);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin-bottom:12px;}
+  h1{font-size:clamp(2.1rem,5.6vw,3.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.07;margin:0 0 16px;color:var(--navy);}
+  .hl{background:linear-gradient(180deg,transparent 58%,rgba(255,217,61,.75) 58%);padding:0 3px;}
+  h2{font-size:clamp(1.6rem,4.2vw,2.4rem);font-weight:800;letter-spacing:-.02em;margin:0 0 14px;color:var(--navy);}
+  .lead{font-size:clamp(1.18rem,2.6vw,1.5rem);color:var(--navy);font-weight:700;margin:0 0 10px;}
+  p{font-size:clamp(1.06rem,2.2vw,1.24rem);color:var(--soft);margin:0 0 14px;max-width:74ch;}
+  p b{color:var(--navy);}
+  .agenda{list-style:none;padding:0;margin:14px 0 0;counter-reset:ag;}
+  .agenda li{position:relative;padding:11px 0 11px 40px;font-size:clamp(1.1rem,2.3vw,1.32rem);color:var(--navy);font-weight:700;border-bottom:1px solid var(--line);}
+  .agenda li:last-child{border-bottom:none;}
+  .agenda li::before{counter-increment:ag;content:counter(ag);position:absolute;left:0;top:12px;width:26px;height:26px;background:var(--yellow);color:var(--navy);border-radius:50%;font-size:.85rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .prules{list-style:none;padding:0;margin:14px 0 0;}
+  .prules li{position:relative;padding:12px 0 12px 34px;border-bottom:1px solid var(--line);font-size:clamp(1.05rem,2.2vw,1.26rem);color:var(--soft);}
+  .prules li:last-child{border-bottom:none;}
+  .prules li b{color:var(--navy);}
+  .prules li::before{content:"";position:absolute;left:4px;top:20px;width:11px;height:11px;background:var(--yellow);border-radius:50%;}
+  .steps{list-style:none;padding:0;margin:14px 0 0;counter-reset:st;}
+  .steps li{position:relative;padding:12px 0 12px 40px;border-bottom:1px solid var(--line);font-size:clamp(1.05rem,2.2vw,1.26rem);color:var(--soft);}
+  .steps li:last-child{border-bottom:none;}
+  .steps li b{color:var(--navy);}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:13px;width:26px;height:26px;background:var(--yellow);color:var(--navy);border-radius:50%;font-size:.85rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .defn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin:10px 0;}
+  .defn h4{margin:0 0 4px;color:var(--navy);font-size:1.14rem;font-weight:800;}
+  .defn p{margin:0;font-size:1.02rem;color:var(--soft);}
+  .defn .ex{color:var(--teal-dark);font-weight:700;font-size:.96rem;margin-top:7px;}
+  .note{background:var(--cream);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:16px 18px;margin:16px 0;font-size:1.05rem;color:var(--navy);font-weight:600;}
+  section.cream .note{background:#fff;}
+  .warn{background:#fdecea;border:1px solid #f5c6c0;border-left:5px solid var(--red);border-radius:12px;padding:16px 18px;margin:16px 0;font-size:1.05rem;color:var(--navy);font-weight:600;}
+  .countdown{background:var(--navy);border-radius:18px;padding:24px 26px;margin:20px 0 0;color:#fff;}
+  .countdown .big{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:800;line-height:1;color:var(--yellow);letter-spacing:-.02em;}
+  .countdown .cl{font-size:1.1rem;font-weight:700;color:#cbd5e0;margin-top:6px;}
+  .dates{list-style:none;padding:0;margin:14px 0 0;}
+  .dates li{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:clamp(1.02rem,2.1vw,1.2rem);color:var(--soft);}
+  .dates li:last-child{border-bottom:none;}
+  .dates .d{flex:none;width:122px;font-weight:800;color:var(--navy);}
+  .dates li b{color:var(--navy);}
+  .promptbox{background:var(--navy);border-radius:16px;padding:18px 20px;position:relative;margin:16px 0;}
+  .promptbox .pl2{color:var(--yellow);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+  .promptbox code{color:#eaf1fb;font-family:var(--mono);font-size:.98rem;line-height:1.55;display:block;white-space:pre-wrap;padding-right:70px;}
+  .copy{position:absolute;top:16px;right:16px;background:var(--yellow);color:var(--navy);border:none;border-radius:8px;padding:7px 13px;font-weight:800;font-size:.82rem;cursor:pointer;font-family:var(--sans);}
+  .copy:active{transform:translateY(1px);}
+  .cmd{display:inline-block;background:#0f2748;color:#eaf1fb;font-family:var(--mono);border-radius:6px;padding:1px 8px;font-weight:700;font-size:.92em;}
+  .places{list-style:none;padding:0;margin:14px 0 0;counter-reset:pl;}
+  .places li{position:relative;padding:16px 0 16px 46px;border-bottom:1px solid var(--line);font-size:clamp(1.04rem,2.1vw,1.22rem);color:var(--soft);}
+  .places li:last-child{border-bottom:none;}
+  .places li b{color:var(--navy);}
+  .places li::before{counter-increment:pl;content:counter(pl);position:absolute;left:0;top:16px;width:30px;height:30px;background:var(--navy);color:var(--yellow);border-radius:50%;font-size:.95rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .btn{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:800;font-size:1.2rem;text-decoration:none;padding:14px 30px;border-radius:12px;margin-top:12px;box-shadow:0 8px 22px rgba(255,217,61,.4);}
+  .btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:none;margin-right:10px;}
+  .disc{font-size:.95rem;color:var(--faint);margin-top:6px;font-style:italic;}
+  footer{padding:34px 0 60px;color:var(--faint);font-size:.9rem;}
+  .rtable{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:clamp(.98rem,2vw,1.1rem);}
+  .rtable th{text-align:left;color:var(--navy);font-weight:800;padding:10px 10px 10px 0;border-bottom:2px solid var(--navy);}
+  .rtable td{vertical-align:top;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);color:var(--soft);}
+  .rtable td b{color:var(--navy);}
+  .rtable a{color:var(--teal-dark);font-weight:700;}
+  @media(max-width:640px){.rtable thead{display:none}.rtable tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.rtable td{display:block;border:none;padding:3px 0}}
+  blockquote.bq{margin:14px 0;padding:4px 0 4px 20px;border-left:4px solid var(--yellow);font-size:clamp(1.04rem,2.1vw,1.2rem);color:var(--navy);font-style:italic;}
+  blockquote.bq cite{display:block;font-style:normal;font-size:.85rem;color:var(--faint);margin-top:6px;}
+  .bank{margin:30px 0 0;}
+  .bank h3,.co h3,.build h3{font-size:1.3rem;font-weight:800;color:var(--navy);margin:0 0 4px;}
+  .bank .when{font-size:.95rem;color:var(--faint);margin:0 0 6px;}
+  .co{margin:28px 0 0;padding-bottom:20px;border-bottom:1px solid var(--line);}
+  .co:last-child{border-bottom:none;}
+  .src{font-size:.85rem;color:var(--faint);}
+  .src a{color:var(--faint);}
+  .build{margin:34px 0 0;padding-bottom:24px;border-bottom:1px solid var(--line);}
+  .build:last-of-type{border-bottom:none;}
+  .build dl{margin:10px 0 0;display:grid;grid-template-columns:150px 1fr;gap:8px 18px;}
+  .build dt{font-weight:800;color:var(--navy);font-size:1.02rem;}
+  .build dd{margin:0;color:var(--soft);font-size:clamp(1rem,2vw,1.14rem);}
+  .build dd.safe{color:var(--navy);font-weight:600;}
+  @media(max-width:640px){.build dl{grid-template-columns:1fr;gap:2px}.build dd{margin-bottom:8px}}
+  .flowline{font-size:clamp(1.25rem,3vw,1.7rem);font-weight:800;color:var(--navy);line-height:1.35;margin:18px 0;}
+  .flowline span{color:var(--teal-dark);}
+</style>
+<style>
+  .matrix{width:100%;border-collapse:separate;border-spacing:8px;margin:14px 0 0;font-size:clamp(.98rem,2vw,1.12rem);}
+  .matrix th{color:var(--faint);font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:4px 6px;}
+  .matrix td{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;vertical-align:top;color:var(--soft);}
+  .matrix td b{display:block;color:var(--navy);font-size:1.12rem;margin-bottom:2px;}
+  .matrix td.on{background:var(--navy);border-color:var(--navy);color:#cbd5e0;}
+  .matrix td.on b{color:var(--yellow);}
+  .matrix th.rowh{width:110px;}
+  .lesson{display:inline-block;color:var(--teal-dark);font-weight:800;font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;}
+  .theirs{font-size:clamp(1.08rem,2.3vw,1.3rem);color:var(--navy);line-height:1.55;margin:0 0 14px;max-width:70ch;}
+</style>
+</head>
+<body>
+<div style="background:#081d3a;color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:14px;padding:11px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.14);">
+  <a href="/money-safety" style="color:#F4B02E;text-decoration:none;font-weight:800;">&larr; Nov 27 &middot; Your App and Money</a>
+  <a href="/lives" style="color:#fff;text-decoration:none;font-weight:800;">&#9776; All Live Sessions</a>
+  <span style="color:#6f83a0;font-weight:700;">Friday Live &middot; Grow</span>
+</div>
+  <div class="wrap"><div class="brand">Dr. Erin Jacques &middot; <b>Friday Live</b></div></div>
+
+  <section class="hero"><div class="wrap">
+    <div class="step">Friday Live &middot; December 4</div>
+    <h1>Do things that <span class="hl">don't scale</span>.</h1>
+    <p class="lead">Your first customers come from reaching out to them yourself, one person at a time.</p>
+    <p>Today is about cold outreach: messaging people who don't know you yet. We'll look at four founders who built big companies this way, figure out exactly who <b>you</b> should be reaching out to, and use AI to do the research so you can spend your time on the part that works: <b>talking to people.</b></p>
+    <ul class="agenda">
+      <li><a href="#dont-scale" style="color:inherit;text-decoration:none;">Do things that don't scale</a></li>
+      <li><a href="#four-ways" style="color:inherit;text-decoration:none;">The four ways to get customers</a></li>
+      <li><a href="#founders" style="color:inherit;text-decoration:none;">Four founders who did it by hand</a></li>
+      <li><a href="#who" style="color:inherit;text-decoration:none;">Who do you reach out to?</a></li>
+      <li><a href="#prompts" style="color:inherit;text-decoration:none;">Let AI do the research: the prompts</a></li>
+      <li><a href="#challenge" style="color:inherit;text-decoration:none;">The 1,000 no's challenge</a></li>
+    </ul>
+  </div></section>
+
+  <!-- ================= DON'T SCALE ================= -->
+  <section class="cream" id="dont-scale"><div class="wrap">
+    <div class="step">Where the idea comes from</div>
+    <h2>Do things that don't scale.</h2>
+    <p>"Do Things That Don't Scale" is an essay by <b>Paul Graham</b>, co-founder of Y Combinator, the startup program behind Airbnb, Stripe and DoorDash. He published it on his website in July 2013.</p>
+    <p>His point: businesses don't take off on their own. Early on, the founders make them take off by doing slow, manual things, like <b>recruiting customers one by one</b> and going out of their way to make those first customers happy. You do what works now, even if you couldn't do it for a million people, and figure out scaling later.</p>
+    <p class="src">Source: <a href="https://paulgraham.com/ds.html">paulgraham.com/ds.html</a></p>
+
+    <h3 style="margin-top:36px;font-size:1.3rem;color:var(--navy);">What happens when you skip this step</h3>
+    <p><b>Matt Lakajev</b> quit a $280,000-a-year sales job in November 2022 to start a business. Before making a dollar, he signed up for $15,000-a-year software, rented an office and hired staff. He took on seven clients to run their LinkedIn accounts and refunded all seven within three weeks. Eight months in, he was <b>$180,000 down with no sales.</b></p>
+    <p>What saved him: he'd been talking to about 150 business owners the whole time. So he switched to coaching them to do their own LinkedIn outreach, and found his clients the same way, by messaging people one at a time. In 2024 he made <b>$1.56 million.</b> His marketing spend for the first year after switching: <b>$196.</b></p>
+    <p class="src">Numbers as Matt shared them with <a href="https://joshmasters.com/how-matt-lakajev-made-1-56m-on-linkedin-telling-people-to-stop-making-content/">Josh Masters</a> (Sept 2026).</p>
+    <div class="note">I tell people 80% of your time should be spent on marketing and distribution. A lot of people spend all their time building and building, and then they blow through their money.</div>
+  </div></section>
+
+  <!-- ================= FOUR WAYS ================= -->
+  <section id="four-ways"><div class="wrap">
+    <div class="step">The big picture</div>
+    <h2>There are only four ways to get customers.</h2>
+    <p>In his book <b><i>$100M Leads</i></b>, Alex Hormozi says there are only four ways to let people know about your business. It comes down to two questions: <b>do they already know you,</b> and <b>are you reaching one person or many?</b></p>
+    <table class="matrix">
+      <thead><tr><th class="rowh"></th><th>People who know you</th><th>Strangers</th></tr></thead>
+      <tbody>
+        <tr><th class="rowh">One to one</th><td><b>Warm outreach</b>Messaging people you already know</td><td class="on"><b>Cold outreach</b>Messaging people who don't know you yet</td></tr>
+        <tr><th class="rowh">One to many</th><td><b>Free content</b>Posting for your audience</td><td><b>Paid ads</b>Paying to reach new people</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:18px;">Now let's talk about the way we're covering today: <b>cold outreach.</b> It costs nothing but your time, and it's how every founder below got their first customers.</p>
+    <p class="src">Source: Alex Hormozi, <i>$100M Leads</i> (summary via <a href="https://www.shortform.com/blog/100m-leads-alex-hormozi/">Shortform</a>)</p>
+  </div></section>
+
+  <!-- ================= FOUNDERS ================= -->
+  <section class="cream" id="founders"><div class="wrap">
+    <div class="step">Proof</div>
+    <h2>Four founders who did it by hand.</h2>
+    <p>Each one teaches one thing. Here's the short version before we go through them.</p>
+    <table class="rtable">
+      <thead><tr><th>Founder</th><th>The lesson</th></tr></thead>
+      <tbody>
+        <tr><td><b>John Hu, Stan</b></td><td><b>Go where they already are.</b></td></tr>
+        <tr><td><b>Tim Ferriss</b></td><td><b>Ask a question, not a favor.</b></td></tr>
+        <tr><td><b>Harman Narula, Canary</b></td><td><b>Volume, with a buyer who has to answer.</b> 100+ calls a day.</td></tr>
+        <tr><td><b>Adam Guild, Owner</b></td><td><b>Follow up.</b> Seven emails before a yes.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="co" style="margin-top:36px;">
+      <div class="lesson">Lesson: go where they already are</div>
+      <h3>John Hu, Stan</h3>
+      <p>Stan helps creators sell digital products from a link in their bio. Before it was a real product, John <b>reached out to hundreds of creators himself</b>, asking for feedback, by hand, one by one.</p>
+      <p><b>Who he messaged:</b> creators, specifically educational creators. He surveyed online business owners and creators, and that's how he found his first paying customers. He messaged them on the platforms where they already were, instead of waiting for them to find him.</p>
+      <p><b>What happened next:</b> he did everything he could to make those first customers successful, and they spread the word. Stan is now at about <b>$40 million in annual recurring revenue.</b></p>
+      <p class="src">Sources: <a href="https://whatastartup.substack.com/p/how-john-hu-grew-stan-to-27-million-dollars-arr-in-just-three-years">What A Startup</a> &middot; <a href="https://sacra.com/c/stan/">Sacra</a> &middot; Business Insider (July 2026)</p>
+    </div>
+
+    <div class="co">
+      <div class="lesson">Lesson: ask a question, not a favor</div>
+      <h3>Tim Ferriss</h3>
+      <p>As a guest lecturer in Princeton's "High-Tech Entrepreneurship" class, Tim challenged students to cold-call or cold-email hard-to-reach CEOs and celebrities and ask a question they'd always wanted to ask. The prize: a round-trip plane ticket anywhere in the world for the hardest-to-reach person and the most interesting question.</p>
+      <p><b>The results:</b> students got replies from people like George Bush and the CEOs of Disney, Comcast, Google and HP.</p>
+      <p><b>His method:</b></p>
+      <ul class="prules">
+        <li>Find a personal email if you can, often through little-known personal blogs.</li>
+        <li>Send two or three short paragraphs that show you know their work.</li>
+        <li>Ask <b>one</b> question that's easy to answer but makes them think.</li>
+        <li>The goal is to start a conversation, not to ask for help. Help comes only after three or four real exchanges.</li>
+      </ul>
+      <p style="margin-top:14px;">One student read a venture capitalist's Harvard Business Review article, then emailed him asking, <b>"When were you happiest in your life?"</b> That started an ongoing email relationship. Another emailed a dean three times to get Google CEO Eric Schmidt's email address.</p>
+      <p>In <i>The 4-Hour Workweek</i>, he adds a phone trick: call before 8:30 a.m. or after 6 p.m., when assistants aren't there to screen calls. He wrote that calling only in those windows more than doubled the meetings he booked.</p>
+      <div class="note">Don't ask for anything in the first message. Ask a question about their work.</div>
+      <p class="src">Sources: <a href="https://tim.blog/2007/12/10/how-to-get-george-bush-or-the-ceo-of-google-on-the-phone/">tim.blog</a> &middot; <a href="https://swh.princeton.edu/~paw/columns/on_the_campus/on_the_campus_060607.html">Princeton Alumni Weekly</a></p>
+    </div>
+
+    <div class="co">
+      <div class="lesson">Lesson: volume, with a buyer who has to answer</div>
+      <h3>Harman Narula, Canary Technologies</h3>
+      <p>Canary makes software for hotels. It started by solving one small, annoying problem: paper credit card forms that hotels made guests fax back.</p>
+      <p><b>The outreach:</b> in the early days, Harman personally made <b>100+ cold calls a day</b> to hotel general managers, revenue directors and other hotel staff. He booked the meetings and ran the demos himself.</p>
+      <p><b>Why hotels:</b> there are tens of thousands of hotels in the U.S. alone, and he could call several people at each one. And a hotel has to pick up the phone, which for someone cold calling is amazing.</p>
+      <p><b>The payoff:</b> at one hotel conference, they hoped for 10 or 20 contracts and signed <b>more than 200 hotels in a single day.</b> Canary is now valued at about $600 million and serves 20,000+ hotels.</p>
+      <p class="src">Daily call numbers as Harman shared them on podcasts. Sources: <a href="https://pmfshow.buzzsprout.com/1889238/episodes/18288497-he-made-100-cold-calls-a-day-now-his-startup-is-worth-600m-harman-narula-founder-of-canary-technologies">The PMF Show</a> &middot; <a href="https://www.hospitalitynet.org/news/4134232/built-around-the-guest-not-the-room-harman-singh-narula-joins-the-boardroom-reboot">Hospitality Net</a></p>
+    </div>
+
+    <div class="co">
+      <div class="lesson">Lesson: follow up</div>
+      <h3>Adam Guild, Owner</h3>
+      <p>Owner builds online ordering and websites for independent restaurants. Adam started at 17 and sent "hundreds, if not thousands, of cold emails." His response rate was <b>under 1%</b>, so fewer than 1 in 100 people wrote back.</p>
+      <div class="note">Keep that number: <b>about 1 reply for every 100 messages.</b> We'll use it at the end.</div>
+      <p><b>His first customer:</b> the owner of Tortilla Republic in West Hollywood. Adam emailed him <b>seven times</b>, then texted him, and the owner took the meeting. Within 90 days, the restaurant's sales jumped more than $10,000 a month, and the owner asked Adam to help with his second restaurant too.</p>
+      <p><b>The payoff:</b> Owner is now valued at about $1 billion.</p>
+      <div class="warn">Don't copy the texting part. In the U.S., texting someone's cell phone for business without their permission can break a federal law (the TCPA), with fines of $500 to $1,500 per message. Email, DMs and phone calls to businesses are the safer routes.</div>
+      <p class="src">Source: <a href="https://review.firstround.com/owners-path-to-product-market-fit">First Round Review</a></p>
+    </div>
+  </div></section>
+
+  <!-- ================= WHO ================= -->
+  <section id="who"><div class="wrap">
+    <div class="step">Before you send a single message</div>
+    <h2>Who do you reach out to?</h2>
+
+    <h3 style="margin-top:10px;font-size:1.3rem;color:var(--navy);">Step 1: Your avatar</h3>
+    <p>Before building any list: <b>who is your buyer, and does what you post speak to that same person?</b></p>
+    <div class="note">My posts on AI and the economy attract a different audience than the people who would buy ChatifyIT. If you skip this step, you'll build a list of the wrong people. Make sure the way you share your information lines up with the avatar you're reaching out to.</div>
+
+    <h3 style="margin-top:30px;font-size:1.3rem;color:var(--navy);">Step 2: Answer three questions</h3>
+    <ol class="steps">
+      <li><b>Are you selling to businesses (B2B) or to people (B2C)?</b></li>
+      <li><b>Who exactly has the problem you solve?</b> For businesses, that's a type of company plus a job title, like hotel general managers. For people, it's a situation, like new moms going back to work.</li>
+      <li><b>Where are they already listed or gathered?</b> Google Maps, LinkedIn, industry directories, Facebook groups, hashtags, and the comments under bigger accounts in your niche.</li>
+    </ol>
+
+    <h3 style="margin-top:30px;font-size:1.3rem;color:var(--navy);">Step 3: Pick your channel</h3>
+    <p>Go where your buyer already is, and where they're likely to answer.</p>
+    <ul class="prules">
+      <li><b>Email:</b> best for businesses. Say who you are, and give them an easy way to say "no thanks" so you stop. That's what the law expects for business email, and it's just good manners.</li>
+      <li><b>LinkedIn:</b> you can only message people for free if you're connected (first-degree). Following isn't enough. Messaging strangers takes InMail, which comes with Sales Navigator (about $120 a month on the Core plan, with 50 InMail credits), unless they have an Open Profile.</li>
+      <li><b>Instagram, TikTok, Facebook DMs:</b> best for creators and consumers. This is where John Hu found Stan's first customers.</li>
+      <li><b>Phone:</b> best when the business has to answer, like Harman's hotels.</li>
+    </ul>
+    <div class="warn">Don't use automation tools that send messages for you on LinkedIn or Instagram. The platforms restrict or ban accounts that use them, and it defeats the point. Every founder above sent their messages themselves.</div>
+  </div></section>
+
+  <!-- ================= PROMPTS ================= -->
+  <section class="cream" id="prompts"><div class="wrap">
+    <div class="step">Faster, better, quicker</div>
+    <h2>Let AI do the research. You do the reaching out.</h2>
+    <p>AI does the collecting, the gathering and the first drafts. <b>You</b> read every message, make it sound like you, and send it yourself, like every founder above. Use these prompts in order in Claude or ChatGPT.</p>
+
+    <h3 style="margin-top:30px;font-size:1.3rem;color:var(--navy);">1. Find your buyer</h3>
+    <div class="promptbox">
+      <div class="pl2">Find your buyer</div>
+      <code>I built [describe your app in one or two sentences]. Help me figure out exactly who my buyer is.
+
+Interview me one question at a time, up to 8 questions, about who has the problem my app solves, who pays for it, and who already follows me or reads my content.
+
+Then tell me:
+1. Whether I'm selling to businesses (B2B) or to people (B2C)
+2. My buyer in one sentence. For businesses: the type of company plus the job title of the person who decides. For people: the situation they're in.
+3. The exact words they'd use to describe their problem
+4. Whether what I post online speaks to this same person, and if not, what's different</code>
+      <button class="copy" onclick="copyPrompt(this)">Copy</button>
+    </div>
+
+    <h3 style="margin-top:30px;font-size:1.3rem;color:var(--navy);">2. Find where they are</h3>
+    <div class="promptbox">
+      <div class="pl2">Find where they are</div>
+      <code>My buyer is [paste your one-sentence buyer from the last prompt].
+
+List the 10 best places where people like this are publicly listed or gather online. Be specific: name the actual directories, Google Maps search terms, LinkedIn job titles, Facebook groups, subreddits, hashtags, associations, and bigger accounts whose comments they show up in.
+
+For each place, tell me:
+- How I'd find 20 of these people there
+- What public business contact information is usually available
+- The best way to reach them (email, LinkedIn, DM or phone)
+
+Rank the places by how easy it is to reach the person who actually makes the buying decision.</code>
+      <button class="copy" onclick="copyPrompt(this)">Copy</button>
+    </div>
+
+    <h3 style="margin-top:30px;font-size:1.3rem;color:var(--navy);">3. Build your list of 100</h3>
+    <p>Turn on <b>web search</b> first, or the AI can't look anything up.</p>
+    <div class="promptbox">
+      <div class="pl2">Build your list</div>
+      <code>I sell [what you sell] to [your avatar]. Help me build a list of 100 people to reach out to.
+
+First, tell me where people like this are publicly listed or gather online. Then search those places and put what you find in a table with: name, business or role, where you found them, their public business contact (website, business email or public profile link), and one specific detail about their work I could mention.
+
+Only use publicly listed business information. If you can't find a contact, leave it blank. Never guess or make up an email address.</code>
+      <button class="copy" onclick="copyPrompt(this)">Copy</button>
+    </div>
+    <div class="warn">AI will sometimes invent email addresses that look real. Check every contact on their actual website or profile before you send anything.</div>
+    <p>Want to pull bigger lists? A web-scraping connector in Claude, like Firecrawl, can pull public listings into a spreadsheet. Only collect public business contact information, and follow each platform's rules.</p>
+
+    <h3 style="margin-top:30px;font-size:1.3rem;color:var(--navy);">4. Write the first message</h3>
+    <div class="promptbox">
+      <div class="pl2">Write the first message</div>
+      <code>Here is one person from my outreach list: [paste their row: name, business or role, where you found them, the specific detail].
+
+I sell [what you sell] to [your buyer]. Write a first message I can send them by [email / LinkedIn / Instagram DM].
+
+Rules:
+- Under 80 words
+- Open with the specific detail about their work, so it's clear I actually looked
+- Ask one simple question about their work or their problem that's easy to answer
+- Don't pitch, don't ask for a call, and don't include a link
+- If it's an email, end with my name, my business, and a line saying they can reply "no thanks" and I won't email again
+- Sound like a real person, not a template
+
+Give me 3 versions so I can pick one and edit it.</code>
+      <button class="copy" onclick="copyPrompt(this)">Copy</button>
+    </div>
+    <div class="note">Read it, change it so it sounds like you, and send it yourself. The detail about their work is what gets the reply.</div>
+
+    <h3 style="margin-top:30px;font-size:1.3rem;color:var(--navy);">5. Follow up</h3>
+    <div class="promptbox">
+      <div class="pl2">Write your follow-ups</div>
+      <code>Here's the first message I sent to [name]: [paste your message]. They haven't replied.
+
+Write follow-ups 2 through 7 that I'll send over the next few weeks.
+
+Rules:
+- Each one under 60 words
+- Each one adds something new, like a useful tip, a short result or a quick question. Never "just checking in."
+- No guilt trips
+- The last one politely closes the loop so it's easy for them to say no
+- Tell me how many days to wait before each one</code>
+      <button class="copy" onclick="copyPrompt(this)">Copy</button>
+    </div>
+
+    <h3 style="margin-top:30px;font-size:1.3rem;color:var(--navy);">6. Track your no's</h3>
+    <div class="promptbox">
+      <div class="pl2">Build your tracker</div>
+      <code>Make me a simple outreach tracker for Google Sheets.
+
+Columns: Name, Business or role, Where I found them, Contact, Channel, Date of first message, Follow-up number, Last contact date, Replied (yes/no), Result (no / not now / yes / call booked), Notes.
+
+Add a summary at the top that counts total messages sent, total no's, and total yeses, and shows how close I am to 1,000 no's.
+
+Give me the column headers I can paste in, plus the exact formulas for the summary and where to put them.</code>
+      <button class="copy" onclick="copyPrompt(this)">Copy</button>
+    </div>
+  </div></section>
+
+  <!-- ================= CHALLENGE ================= -->
+  <section id="challenge"><div class="wrap">
+    <div class="step">Your challenge</div>
+    <h2>Get to 1,000 no's.</h2>
+    <p class="theirs">Your goal is to get to a thousand no's. Sometimes people look at it as "I want to get to a yes," but every no gets you closer to a yes. I remember hearing that somewhere, and it's always stuck in my mind. I try to look at things from the perspective of a no. Even when I was creating content, I had already said to myself, it's likely going to be a thousand before I do well.</p>
+    <p class="theirs">Having that in your head paints a realistic picture of what success looks like, and it keeps you in the game long enough to win.</p>
+
+    <div class="countdown">
+      <div class="big">20 a day</div>
+      <div class="cl">5 days a week is 100 a week. That's 1,000 messages in about 10 weeks.</div>
+    </div>
+    <p style="margin-top:18px;">Remember Adam's math: about <b>1 reply for every 100 messages.</b> Plan on that, and 1,000 no's gets you roughly <b>10 real conversations.</b> It took Adam one conversation to start a company now worth $1 billion. Want to go faster? Send more. Follow-ups count.</p>
+
+    <h3 style="margin-top:30px;font-size:1.3rem;color:var(--navy);">Your homework this week</h3>
+    <ul class="steps">
+      <li>Run prompts 1 and 2 to find your buyer and where they are.</li>
+      <li>Build your first list of 100 with prompt 3, and check every contact.</li>
+      <li>Set up your tracker with prompt 6.</li>
+      <li>Send 20 messages a day. Write them with prompt 4, and make each one sound like you.</li>
+      <li>Post your no count in the community every Friday.</li>
+    </ul>
+    <p class="disc">This guide is for education and isn't legal advice. Rules for email, texting and calls differ by country and platform, so check the ones that apply to you.</p>
+    <a class="btn" href="https://skool.com/leveragingai/about">Join the community &rarr;</a>
+    <p style="margin-top:22px;">Missed a week? <a href="/lives"><b>See all past live sessions &rarr;</b></a></p>
+  </div></section>
+
+  <footer><div class="wrap">Dr. Erin Jacques &middot; Friday Live &middot; December 4 &middot; <a href="/lives" style="color:var(--faint);">All live sessions</a></div></footer>
+
+<script>
+  function copyPrompt(btn){
+    var el = btn.parentElement.querySelector('code');
+    if(!el) return;
+    navigator.clipboard.writeText(el.innerText).then(function(){
+      var o = btn.textContent; btn.textContent = 'Copied!';
+      setTimeout(function(){ btn.textContent = o; }, 1500);
+    });
+  }
+</script>
+</body>
+</html>
