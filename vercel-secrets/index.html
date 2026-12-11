@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Vercel Secrets and Publishing a Book · Leveraging AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1A2E; --navy2:#1a3658; --yellow:#FFD93D; --yellow-dark:#E8C12B;
+    --teal:#0DB4DB; --teal-dark:#0A8FAF; --cream:#FAF6EC; --text:#0B1A2E;
+    --soft:#4A5568; --faint:#718096; --line:#E2E8F0; --red:#C0392B;
+    --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --mono:ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#fff;color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+  section{padding:52px 0;border-top:1px solid var(--line);}
+  section.hero{border-top:none;padding:40px 0 40px;}
+  section.cream{background:var(--cream);border-top:none;}
+  .brand{padding:22px 0 0;font-weight:800;letter-spacing:.02em;font-size:1rem;color:var(--navy);}
+  .brand b{color:var(--teal-dark);}
+  .step{color:var(--teal-dark);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin-bottom:12px;}
+  h1{font-size:clamp(2.1rem,5.6vw,3.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.07;margin:0 0 16px;color:var(--navy);}
+  .hl{background:linear-gradient(180deg,transparent 58%,rgba(255,217,61,.75) 58%);padding:0 3px;}
+  h2{font-size:clamp(1.6rem,4.2vw,2.4rem);font-weight:800;letter-spacing:-.02em;margin:0 0 14px;color:var(--navy);}
+  .lead{font-size:clamp(1.18rem,2.6vw,1.5rem);color:var(--navy);font-weight:700;margin:0 0 10px;}
+  p{font-size:clamp(1.06rem,2.2vw,1.24rem);color:var(--soft);margin:0 0 14px;max-width:74ch;}
+  p b{color:var(--navy);}
+  .agenda{list-style:none;padding:0;margin:14px 0 0;counter-reset:ag;}
+  .agenda li{position:relative;padding:11px 0 11px 40px;font-size:clamp(1.1rem,2.3vw,1.32rem);color:var(--navy);font-weight:700;border-bottom:1px solid var(--line);}
+  .agenda li:last-child{border-bottom:none;}
+  .agenda li::before{counter-increment:ag;content:counter(ag);position:absolute;left:0;top:12px;width:26px;height:26px;background:var(--yellow);color:var(--navy);border-radius:50%;font-size:.85rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .prules{list-style:none;padding:0;margin:14px 0 0;}
+  .prules li{position:relative;padding:12px 0 12px 34px;border-bottom:1px solid var(--line);font-size:clamp(1.05rem,2.2vw,1.26rem);color:var(--soft);}
+  .prules li:last-child{border-bottom:none;}
+  .prules li b{color:var(--navy);}
+  .prules li::before{content:"";position:absolute;left:4px;top:20px;width:11px;height:11px;background:var(--yellow);border-radius:50%;}
+  .steps{list-style:none;padding:0;margin:14px 0 0;counter-reset:st;}
+  .steps li{position:relative;padding:12px 0 12px 40px;border-bottom:1px solid var(--line);font-size:clamp(1.05rem,2.2vw,1.26rem);color:var(--soft);}
+  .steps li:last-child{border-bottom:none;}
+  .steps li b{color:var(--navy);}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:13px;width:26px;height:26px;background:var(--yellow);color:var(--navy);border-radius:50%;font-size:.85rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .defn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin:10px 0;}
+  .defn h4{margin:0 0 4px;color:var(--navy);font-size:1.14rem;font-weight:800;}
+  .defn p{margin:0;font-size:1.02rem;color:var(--soft);}
+  .defn .ex{color:var(--teal-dark);font-weight:700;font-size:.96rem;margin-top:7px;}
+  .note{background:var(--cream);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:16px 18px;margin:16px 0;font-size:1.05rem;color:var(--navy);font-weight:600;}
+  section.cream .note{background:#fff;}
+  .warn{background:#fdecea;border:1px solid #f5c6c0;border-left:5px solid var(--red);border-radius:12px;padding:16px 18px;margin:16px 0;font-size:1.05rem;color:var(--navy);font-weight:600;}
+  .countdown{background:var(--navy);border-radius:18px;padding:24px 26px;margin:20px 0 0;color:#fff;}
+  .countdown .big{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:800;line-height:1;color:var(--yellow);letter-spacing:-.02em;}
+  .countdown .cl{font-size:1.1rem;font-weight:700;color:#cbd5e0;margin-top:6px;}
+  .dates{list-style:none;padding:0;margin:14px 0 0;}
+  .dates li{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:clamp(1.02rem,2.1vw,1.2rem);color:var(--soft);}
+  .dates li:last-child{border-bottom:none;}
+  .dates .d{flex:none;width:122px;font-weight:800;color:var(--navy);}
+  .dates li b{color:var(--navy);}
+  .promptbox{background:var(--navy);border-radius:16px;padding:18px 20px;position:relative;margin:16px 0;}
+  .promptbox .pl2{color:var(--yellow);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+  .promptbox code{color:#eaf1fb;font-family:var(--mono);font-size:.98rem;line-height:1.55;display:block;white-space:pre-wrap;padding-right:70px;}
+  .copy{position:absolute;top:16px;right:16px;background:var(--yellow);color:var(--navy);border:none;border-radius:8px;padding:7px 13px;font-weight:800;font-size:.82rem;cursor:pointer;font-family:var(--sans);}
+  .copy:active{transform:translateY(1px);}
+  .cmd{display:inline-block;background:#0f2748;color:#eaf1fb;font-family:var(--mono);border-radius:6px;padding:1px 8px;font-weight:700;font-size:.92em;}
+  .places{list-style:none;padding:0;margin:14px 0 0;counter-reset:pl;}
+  .places li{position:relative;padding:16px 0 16px 46px;border-bottom:1px solid var(--line);font-size:clamp(1.04rem,2.1vw,1.22rem);color:var(--soft);}
+  .places li:last-child{border-bottom:none;}
+  .places li b{color:var(--navy);}
+  .places li::before{counter-increment:pl;content:counter(pl);position:absolute;left:0;top:16px;width:30px;height:30px;background:var(--navy);color:var(--yellow);border-radius:50%;font-size:.95rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .btn{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:800;font-size:1.2rem;text-decoration:none;padding:14px 30px;border-radius:12px;margin-top:12px;box-shadow:0 8px 22px rgba(255,217,61,.4);}
+  .btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:none;margin-right:10px;}
+  .disc{font-size:.95rem;color:var(--faint);margin-top:6px;font-style:italic;}
+  footer{padding:34px 0 60px;color:var(--faint);font-size:.9rem;}
+  .rtable{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:clamp(.98rem,2vw,1.1rem);}
+  .rtable th{text-align:left;color:var(--navy);font-weight:800;padding:10px 10px 10px 0;border-bottom:2px solid var(--navy);}
+  .rtable td{vertical-align:top;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);color:var(--soft);}
+  .rtable td b{color:var(--navy);}
+  .rtable a{color:var(--teal-dark);font-weight:700;}
+  @media(max-width:640px){.rtable thead{display:none}.rtable tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.rtable td{display:block;border:none;padding:3px 0}}
+  blockquote.bq{margin:14px 0;padding:4px 0 4px 20px;border-left:4px solid var(--yellow);font-size:clamp(1.04rem,2.1vw,1.2rem);color:var(--navy);font-style:italic;}
+  blockquote.bq cite{display:block;font-style:normal;font-size:.85rem;color:var(--faint);margin-top:6px;}
+  .bank{margin:30px 0 0;}
+  .bank h3,.co h3,.build h3{font-size:1.3rem;font-weight:800;color:var(--navy);margin:0 0 4px;}
+  .bank .when{font-size:.95rem;color:var(--faint);margin:0 0 6px;}
+  .co{margin:28px 0 0;padding-bottom:20px;border-bottom:1px solid var(--line);}
+  .co:last-child{border-bottom:none;}
+  .src{font-size:.85rem;color:var(--faint);}
+  .src a{color:var(--faint);}
+  .build{margin:34px 0 0;padding-bottom:24px;border-bottom:1px solid var(--line);}
+  .build:last-of-type{border-bottom:none;}
+  .build dl{margin:10px 0 0;display:grid;grid-template-columns:150px 1fr;gap:8px 18px;}
+  .build dt{font-weight:800;color:var(--navy);font-size:1.02rem;}
+  .build dd{margin:0;color:var(--soft);font-size:clamp(1rem,2vw,1.14rem);}
+  .build dd.safe{color:var(--navy);font-weight:600;}
+  @media(max-width:640px){.build dl{grid-template-columns:1fr;gap:2px}.build dd{margin-bottom:8px}}
+  .flowline{font-size:clamp(1.25rem,3vw,1.7rem);font-weight:800;color:var(--navy);line-height:1.35;margin:18px 0;}
+  .flowline span{color:var(--teal-dark);}
+</style>
+<style>
+  .matrix{width:100%;border-collapse:separate;border-spacing:8px;margin:14px 0 0;font-size:clamp(.98rem,2vw,1.12rem);}
+  .matrix th{color:var(--faint);font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:4px 6px;}
+  .matrix td{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;vertical-align:top;color:var(--soft);}
+  .matrix td b{display:block;color:var(--navy);font-size:1.12rem;margin-bottom:2px;}
+  .matrix td.on{background:var(--navy);border-color:var(--navy);color:#cbd5e0;}
+  .matrix td.on b{color:var(--yellow);}
+  .matrix th.rowh{width:110px;}
+  .lesson{display:inline-block;color:var(--teal-dark);font-weight:800;font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;}
+  .theirs{font-size:clamp(1.08rem,2.3vw,1.3rem);color:var(--navy);line-height:1.55;margin:0 0 14px;max-width:70ch;}
+</style>
+</head>
+<body>
+<div style="background:#081d3a;color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:14px;padding:11px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.14);">
+  <a href="/cold-outreach" style="color:#F4B02E;text-decoration:none;font-weight:800;">&larr; Dec 4 &middot; Cold Outreach</a>
+  <a href="/lives" style="color:#fff;text-decoration:none;font-weight:800;">&#9776; All Live Sessions</a>
+  <span style="color:#6f83a0;font-weight:700;">Friday Live &middot; Protect It</span>
+</div>
+  <div class="wrap"><div class="brand">Dr. Erin Jacques &middot; <b>Friday Live</b></div></div>
+
+  <section class="hero"><div class="wrap">
+    <div class="step">Friday Live &middot; December 11</div>
+    <h1>Vercel won't show you <span class="hl">your keys</span> anymore.</h1>
+    <p class="lead">Save every key before you paste it in, because once it's a Secret, nobody can see it again. Not even you.</p>
+    <p>Today has two parts. First, what changed with your keys on Vercel and what to do about it right now. Then, publishing a book with AI help: how to stay on the right side of Amazon's rules, how to prove the book is yours, what it takes to become a bestseller, and the three ways to get published.</p>
+    <ul class="agenda">
+      <li><a href="#changed" style="color:inherit;text-decoration:none;">What changed with Vercel keys</a></li>
+      <li><a href="#check" style="color:inherit;text-decoration:none;">Go check yours now</a></li>
+      <li><a href="#todo" style="color:inherit;text-decoration:none;">What to do about it</a></li>
+      <li><a href="#book-ai" style="color:inherit;text-decoration:none;">Publishing a book with AI help without getting flagged</a></li>
+      <li><a href="#proof" style="color:inherit;text-decoration:none;">Keeping a record that the book is yours</a></li>
+      <li><a href="#bestseller" style="color:inherit;text-decoration:none;">How to become a bestseller</a></li>
+      <li><a href="#routes" style="color:inherit;text-decoration:none;">Ways to get published</a></li>
+    </ul>
+  </div></section>
+
+  <!-- ================= CHANGED ================= -->
+  <section class="cream" id="changed"><div class="wrap">
+    <div class="step">Part 1 &middot; Your keys</div>
+    <h2>What changed with Vercel environment variables.</h2>
+    <p>Your environment variables are where your app's keys live on Vercel: your Supabase keys, your Stripe key, your OpenAI or Anthropic key. Vercel replaced the old <b>"Sensitive"</b> toggle with two types: <b>Config</b> and <b>Secret</b>. Anything you marked Sensitive before is now a Secret, and it keeps working.</p>
+    <div class="defn"><h4>Config</h4><p>The value stays readable after you save it. Use it for things that aren't private.</p><div class="ex">Example: your website URL</div></div>
+    <div class="defn"><h4>Secret</h4><p>The value is write-only. There's no eye icon to reveal it, and no way to read it back, even through Vercel's own tools.</p><div class="ex">Example: API keys, passwords and tokens</div></div>
+    <ul class="prules" style="margin-top:18px;">
+      <li><b>Editing a Secret:</b> when you click Edit, the old value stays hidden. You can only type a new value to replace it.</li>
+      <li><b>No switching back:</b> a Secret can't be turned into a Config. You have to delete it and create a new one.</li>
+    </ul>
+    <div class="note">Remember the Nov 20 live, <a href="/got-hacked" style="color:var(--teal-dark);">I Got Hacked</a>? Vercel has had some security issues this year too, and this change is part of how they've been tightening the way they store our keys.</div>
+    <p class="src">Sources: <a href="https://vercel.com/changelog">Vercel changelog</a> &middot; <a href="https://vercel.com/docs/environment-variables">Vercel docs</a></p>
+  </div></section>
+
+  <!-- ================= CHECK ================= -->
+  <section id="check"><div class="wrap">
+    <div class="step">Do this with me</div>
+    <h2>Go check yours now.</h2>
+    <p class="theirs">Vercel has had some security issues this year, so they've been tightening how they store our keys. Since late August, when you add a key, you choose Config or Secret. If it's a Secret, nobody can view it again, not even you. So save your keys somewhere safe before you paste them in.</p>
+    <p class="theirs"><b>Now everyone, go into Vercel, open your environment variables, and see if anything says it needs attention.</b></p>
+    <ol class="steps">
+      <li>Open <b>vercel.com</b> and click your project.</li>
+      <li>Go to <b>Settings</b>, then <b>Environment Variables</b>.</li>
+      <li>Look for anything that says it <b>needs attention</b>, and check which of your keys are Secret and which are Config.</li>
+    </ol>
+    <div class="warn">This is why so many apps break with "it works on my computer but the live site is broken." Your <span class="cmd">.env.local</span> file never goes to GitHub, so if your keys were never added to Vercel, the live site can't reach your database. A change on your computer is not a change on your site.</div>
+  </div></section>
+
+  <!-- ================= TODO ================= -->
+  <section class="cream" id="todo"><div class="wrap">
+    <div class="step">What to do about it</div>
+    <h2>Keep your own copy of every key.</h2>
+    <p>Vercel won't show a Secret to you again, so the copy you keep is the only one you'll be able to see.</p>
+    <ol class="steps">
+      <li><b>Save keys somewhere safe first.</b> Put each key in a password manager before pasting it into Vercel. Not in a text message, not in a chat.</li>
+      <li><b>Lost a key? Get a new one.</b> Go back to the service that issued it (Stripe, OpenAI, Supabase and so on), create a new key, and paste it into Vercel with Edit.</li>
+      <li><b>Redeploy after changing a key.</b> The new value only takes effect on your next deployment.</li>
+      <li><b>Need to see a value later?</b> Make it a Config instead, but only if it isn't private.</li>
+      <li><b>Using keys on your own computer:</b> run <span class="cmd">vercel env pull</span> to download your development variables into a local file.</li>
+    </ol>
+
+    <h3 style="margin-top:30px;font-size:1.3rem;color:var(--navy);">Let Claude Code check your project</h3>
+    <p>Paste this into Claude Code inside your project. It lists the keys your app uses and which type each one should be. It never shows you the values.</p>
+    <div class="promptbox">
+      <div class="pl2">Check my keys</div>
+      <code>Look through this project and list every environment variable my app uses (everything read from process.env or import.meta.env, plus anything in .env.example).
+
+Do NOT open, print or repeat the values in .env or .env.local. I only want the names.
+
+Put them in a table with:
+- The variable name
+- What it's for, in plain words
+- Which service issued it (Supabase, Stripe, OpenAI and so on)
+- Whether it should be a Secret or a Config on Vercel. Anything private (API keys, passwords, tokens, service role keys, webhook secrets) is a Secret. Only things that are safe to be public, like my site URL, can be a Config.
+
+Then give me a checklist of which ones I need to save in my password manager before I paste them into Vercel.</code>
+      <button class="copy" onclick="copyPrompt(this)">Copy</button>
+    </div>
+  </div></section>
+
+  <!-- ================= BOOK AI ================= -->
+  <section id="book-ai"><div class="wrap">
+    <div class="step">Part 2 &middot; Publishing a book</div>
+    <h2>Publishing a book with AI help without getting flagged.</h2>
+    <p class="lead">Write the book yourself, use AI as a helper, and disclose honestly when AI wrote any of it.</p>
+    <ul class="prules">
+      <li><b>Know Amazon's line.</b> If you wrote the book and used AI only to edit, refine, check errors or brainstorm, that's <b>"AI-assisted"</b> and doesn't need disclosing. If AI wrote the text, images or translation, that's <b>"AI-generated,"</b> even if you edited it heavily afterward.</li>
+      <li><b>Disclosing is allowed and private.</b> AI-generated books can still be published. The disclosure goes to Amazon only and doesn't appear on your book page.</li>
+      <li><b>Not disclosing is the real risk.</b> Amazon can pull undisclosed AI books from sale, and repeat cases can affect your whole account.</li>
+      <li><b>Covers count too.</b> An AI-made cover is AI-generated content, even if you wrote every word.</li>
+      <li><b>Check your manuscript before you publish.</b> <a href="https://originality.ai" style="color:var(--teal-dark);font-weight:700;">Originality.ai</a> and <a href="https://gptzero.me" style="color:var(--teal-dark);font-weight:700;">GPTZero</a> show which passages read as AI-written so you can rewrite them in your own voice. These detectors aren't fully reliable, so use them as a guide, not a verdict.</li>
+      <li><b>Keep a record.</b> Note which AI tools you used, what for, and whether you disclosed it, for each book.</li>
+      <li><b>When in doubt, disclose.</b> There's no penalty for disclosing when you didn't strictly have to.</li>
+    </ul>
+    <p class="src" style="margin-top:14px;">Sources: <a href="https://kdp.amazon.com/en_US/help/topic/G200672390">Amazon KDP help</a> &middot; publishing.co.uk</p>
+  </div></section>
+
+  <!-- ================= PROOF ================= -->
+  <section class="cream" id="proof"><div class="wrap">
+    <div class="step">Your proof</div>
+    <h2>Keeping a record that the book is yours.</h2>
+    <p>Detectors only guess from the finished text. <b>A record of how you wrote it is stronger proof</b> if you're ever questioned.</p>
+    <ul class="prules">
+      <li><b>Run one AI project per book.</b> Keep every AI conversation for the book inside one project, such as a Claude Project. The chats are dated and show your own ideas and words going in first. Export them when the book is done.</li>
+      <li><b>Use Grammarly Authorship while you write.</b> It tracks your writing in Google Docs or Word and labels text as typed by you, pasted, or AI-generated, then gives you a shareable report and replay. It's included in the free version of <a href="https://www.grammarly.com" style="color:var(--teal-dark);font-weight:700;">Grammarly</a>.</li>
+      <li><b>Keep your Google Docs version history.</b> It's a free, timestamped record of every edit.</li>
+      <li><b>Know the limit.</b> If you talk an idea through with AI and paste its version back in, these tools mark it as pasted, even when the words started as yours. That's why keeping the AI chats matters.</li>
+      <li><b>Check edits with Pangram.</b> <a href="https://www.pangram.com" style="color:var(--teal-dark);font-weight:700;">Pangram</a> sorts text into AI-generated, AI-assisted or human and highlights the flagged parts, so you can see how heavily your AI edits show. There's a free plan with about 2,000 words a day, and the Individual plan is $20 a month.</li>
+    </ul>
+    <div class="note">Keep private chats out of the book project. If a private conversation slips in, export the chats, ask AI to black out anything personal (names, health or money details), and share that copy. Keep the original, unedited export saved somewhere safe, because it's your strongest proof.</div>
+
+    <div class="co" style="margin-top:30px;">
+      <div class="lesson">Real example</div>
+      <h3>The Caine Prize</h3>
+      <p>Zimbabwean writer <b>Simbarashe Steyn Kundizeza</b> won the 2026 Caine Prize for African Writing, a &pound;10,000 short story award, on October 6 for "The Blue Fighter." Days later, The Atlantic reported that Pangram flagged almost the whole story as AI-generated.</p>
+      <p>On November 12, the prize cleared him after reviewing his draft metadata, emails and interviews, without relying on the detector. <b>His saved drafts are what proved the work was his.</b></p>
+      <p class="src">Sources: AP via NY1 &middot; explainx.ai</p>
+    </div>
+  </div></section>
+
+  <!-- ================= BESTSELLER ================= -->
+  <section id="bestseller"><div class="wrap">
+    <div class="step">The numbers</div>
+    <h2>How to become a bestseller.</h2>
+    <p class="lead">Most major lists need roughly 5,000 to 10,000 copies sold in a single week.</p>
+    <table class="rtable">
+      <thead><tr><th>List</th><th>Rough sales in one week</th><th>What counts</th></tr></thead>
+      <tbody>
+        <tr><td><b>New York Times</b></td><td>5,000 minimum, 10,000 to be safe. Some books have made it on about 3,000 in a slow week.</td><td>Sales must come from many different stores nationwide, not one place. Bulk buys get flagged or left out. Editors curate the list, so sales alone don't guarantee a spot.</td></tr>
+        <tr><td><b>USA Today</b></td><td>About 5,000 to 6,000 to reach the bottom of the list. No official number is published.</td><td>Back since 2023, published every Wednesday. US sales in one Monday-to-Sunday week, from multiple retailers. Amazon-only (KDP Select) won't work, and ebook-only campaigns no longer get on, so you need print in bookstores.</td></tr>
+        <tr><td><b>Barnes &amp; Noble</b></td><td>Often cited as about 1,000 to 2,000, but not confirmed by a reliable source.</td><td>Only Barnes &amp; Noble sales count, in its stores and on its website.</td></tr>
+        <tr><td><b>Publishers Weekly</b></td><td>Varies by week</td><td>Straight print sales from Circana BookScan, which tracks about 85% of US print sales. No curation.</td></tr>
+        <tr><td><b>Amazon</b></td><td>A few hundred a day can reach the top in quiet periods. A small category can take only a handful.</td><td>Updated hourly by category. Easiest to hit, but carries the least weight.</td></tr>
+        <tr><td><b>Wall Street Journal</b></td><td>n/a</td><td>Discontinued. The WSJ stopped publishing bestseller lists in November 2023.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:36px;font-size:1.3rem;color:var(--navy);">How pre-orders work</h3>
+    <p>Every pre-order counts as a sale in your release week, so pre-orders are how authors build a big first-week number.</p>
+    <div class="countdown">
+      <div class="big">10,000</div>
+      <div class="cl">5,000 pre-orders plus 5,000 launch-week sales. That's New York Times range.</div>
+    </div>
+    <ul class="prules" style="margin-top:18px;">
+      <li><b>They all land at once.</b> Whether someone pre-orders three months early or the day before, the sale counts in launch week, when the book ships.</li>
+      <li><b>Open pre-orders months ahead.</b> The longer the window, the more time you have to stack them up.</li>
+      <li><b>Spread them across stores.</b> Send people to Amazon, Barnes &amp; Noble, Bookshop.org and local bookstores, not just one link, because the lists want sales from many places.</li>
+      <li><b>Give people a reason to order early.</b> Pre-order bonuses like a bonus chapter, a workbook or a live session work well, especially with an email list or community behind you.</li>
+    </ul>
+
+    <h3 style="margin-top:30px;font-size:1.3rem;color:var(--navy);">How far ahead you can open pre-orders</h3>
+    <ul class="prules">
+      <li><b>Self-publishing on Amazon (KDP):</b> eBooks can go up for pre-order up to 18 months ahead, for pre-orders created on or after September 2, 2026. Paperbacks and hardcovers can't take pre-orders through KDP. You can only schedule their release date, up to 90 days out.</li>
+      <li><b>Through a publisher or distributor:</b> a traditional publisher or a distributor like IngramSpark lists the book on Amazon and other stores, including print pre-orders. They usually list it several months ahead.</li>
+      <li><b>What's normal:</b> most authors open pre-orders about three to six months out. A year is long for readers to wait, and most of the real pre-order push happens in the last six to eight weeks before launch.</li>
+    </ul>
+
+    <h3 style="margin-top:30px;font-size:1.3rem;color:var(--navy);">What makes it work</h3>
+    <ol class="steps">
+      <li><b>Pre-orders count toward week one.</b> A big pre-order list is the backbone of a bestseller launch.</li>
+      <li><b>Concentrate sales into one week.</b> Steady sales over months won't chart. The goal is one big spike.</li>
+      <li><b>Sell through many stores, not just Amazon.</b> The Times looks for sales across different retailers nationwide.</li>
+      <li><b>Don't rely on bulk buys.</b> Large orders from one buyer get flagged and may be discounted.</li>
+      <li><b>Plan for week two.</b> Many authors hit the list once and then sales drop off, so keep promoting after launch.</li>
+    </ol>
+    <p class="src" style="margin-top:14px;">Sources: Wikipedia (NYT Best Seller list) &middot; The Hustle &middot; Built In &middot; Chapter (USA Today list in 2026) &middot; Publishers Lunch on the WSJ lists &middot; Publishers Weekly on Amazon bestsellers &middot; SelfPublishing.com, citing marketing consultant Rob Eager &middot; <a href="https://kdp.amazon.com/help">KDP help</a></p>
+  </div></section>
+
+  <!-- ================= ROUTES ================= -->
+  <section class="cream" id="routes"><div class="wrap">
+    <div class="step">Your options</div>
+    <h2>Ways to get published.</h2>
+    <p>There are three main routes, and which one fits depends on who you want to reach.</p>
+    <table class="rtable">
+      <thead><tr><th>Route</th><th>Who pays</th><th>Best for</th></tr></thead>
+      <tbody>
+        <tr><td><b>Traditional publisher</b> (e.g. Portfolio, Penguin Random House's business imprint)</td><td>The publisher pays you an advance, then royalties once sales earn it back. They cover editing, design, printing and distribution.</td><td>Reaching a broad audience in bookstores and airports, and a shot at bestseller lists. Usually needs a literary agent.</td></tr>
+        <tr><td><b>University or academic press</b></td><td>Usually little or no advance</td><td>Reaching other scholars and libraries. Faculty can pitch directly, no agent needed.</td></tr>
+        <tr><td><b>Self-publishing</b> (Amazon KDP, IngramSpark)</td><td>You pay for editing, design and marketing, and keep more per sale.</td><td>Full control and speed. Harder to get into bookstores and onto major lists.</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:16px;">An <b>imprint</b> is a brand inside a big publisher that focuses on one kind of book. Professors often go the traditional route for a general-audience book to build their name beyond academia. <b>What publishers care about most is your audience.</b></p>
+
+    <div class="co" style="margin-top:30px;">
+      <div class="lesson">Route 1</div>
+      <h3>Traditional: how to find a literary agent</h3>
+      <p>An agent pitches your book proposal to editors at publishers, negotiates your contract, and takes about <b>15%</b> of what you earn from the deal.</p>
+      <ul class="prules">
+        <li><b><a href="https://querytracker.net" style="color:var(--navy);">QueryTracker</a>:</b> lists agents, the genres they take, and whether they're open to new authors. Free to start.</li>
+        <li><b><a href="https://www.publishersmarketplace.com" style="color:var(--navy);">Publishers Marketplace</a>:</b> shows which agents have sold books like yours. Paid monthly.</li>
+        <li><b><a href="https://www.manuscriptwishlist.com" style="color:var(--navy);">Manuscript Wish List</a>:</b> agents post what they're looking for.</li>
+        <li><b>Acknowledgments pages:</b> authors almost always thank their agent, so check books like yours.</li>
+        <li><b>Writing conferences:</b> pitch agents in person.</li>
+      </ul>
+      <div class="warn">Real agents never charge a fee up front. They only get paid when they sell your book.</div>
+    </div>
+
+    <div class="co">
+      <div class="lesson">Route 2</div>
+      <h3>Academic: university and academic presses</h3>
+      <p>Faculty pitch university presses directly, with no agent. The book goes through peer review, which is what gives it weight for tenure and promotion.</p>
+      <ol class="steps">
+        <li><b>Find presses that publish your field.</b> Look at who published the books you cite most.</li>
+        <li><b>Find the acquisitions editor.</b> Most press websites list editors by subject area and post their proposal guidelines.</li>
+        <li><b>Send a book proposal.</b> It usually includes an overview, a table of contents, one or two sample chapters, your CV, the audience, and competing books. You can often pitch before the manuscript is finished.</li>
+        <li><b>Peer review.</b> The press sends the proposal or manuscript to outside scholars for review.</li>
+        <li><b>Board approval and contract.</b> The press's faculty editorial board signs off, and then you get a contract.</li>
+      </ol>
+      <p style="margin-top:14px;"><b>What to expect:</b> little or no advance and modest royalties. Sales go mostly to libraries and other scholars.</p>
+      <p><b>Reaching a wider audience:</b> university presses work with distributors that get their books into Barnes &amp; Noble, independent bookstores and Amazon. Some, such as MIT Press and Harvard University Press, also publish books for general readers, a middle path between an academic book and a trade book.</p>
+      <p><b>Open access:</b> some presses offer open access, where the book is free to read online. It reaches more people, but it can require a fee, which universities or grants sometimes cover.</p>
+    </div>
+
+    <div class="co">
+      <div class="lesson">Route 3</div>
+      <h3>Self-publishing</h3>
+      <p>You act as your own publisher: you pay for editing, design and marketing up front, keep the rights, and keep a much bigger cut of each sale.</p>
+      <table class="rtable">
+        <thead><tr><th>Platform</th><th>What it does</th><th>What you keep</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://kdp.amazon.com">Amazon KDP</a></td><td>eBooks, paperbacks and hardcovers on Amazon, printed on demand with no upfront cost</td><td>eBooks: 70% if priced $2.99 to $12.99 (the cap rose from $9.99 on July 7, 2026), otherwise 35%. Print: 60% at $9.99 and up, 50% below, minus printing cost.</td></tr>
+          <tr><td><a href="https://www.ingramspark.com">IngramSpark</a></td><td>Gets your print book into bookstores, libraries and other retailers, and allows print pre-orders</td><td>Print: you set the discount (55% is recommended for bookstores), minus printing and a 1.875% market access fee</td></tr>
+          <tr><td><a href="https://www.draft2digital.com">Draft2Digital</a></td><td>Sends your eBook to Apple Books, Kobo, Barnes &amp; Noble and others at once</td><td>About 60% of list price after the retailer and a 10% fee</td></tr>
+          <tr><td><a href="https://press.barnesandnoble.com">Barnes &amp; Noble Press</a></td><td>Publishes directly to Barnes &amp; Noble</td><td>Varies; see their calculator</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:16px;">Many self-published authors use KDP for Amazon and IngramSpark for everywhere else. That helps with bestseller lists, which want sales from many stores.</p>
+
+      <h3 style="margin-top:26px;font-size:1.2rem;">How to sell everywhere, not just Amazon</h3>
+      <ol class="steps">
+        <li>Publish your eBook on KDP and <b>don't enroll in KDP Select</b>, Amazon's exclusive program.</li>
+        <li>Upload the same eBook to <b>Draft2Digital</b>, which sends it to Apple, Kobo, Barnes &amp; Noble and libraries.</li>
+        <li>For print, use <b>IngramSpark</b> so bookstores and libraries can order it. You can also do a KDP paperback for Amazon.</li>
+        <li>Buy your own ISBNs from <a href="https://www.myidentifiers.com" style="color:var(--teal-dark);font-weight:700;">Bowker</a> so you control the listing everywhere.</li>
+      </ol>
+
+      <p style="margin-top:18px;"><b>Who prints the book:</b> KDP and IngramSpark use print-on-demand. They print each copy when someone orders it and ship it, so there's no big print run or boxes to store. For events, order author copies at cost, or hire an offset printer for a large bulk run.</p>
+
+      <h3 style="margin-top:26px;font-size:1.2rem;">Keeping print quality high</h3>
+      <ul class="prules">
+        <li>Order a printed proof copy before launch to check the real paper, colors and cover.</li>
+        <li>Have your designer build files to each printer's specs, with high-resolution images and the right margins.</li>
+        <li>Choose your paper and cover finish carefully.</li>
+        <li>Order a copy now and then after launch, since print-on-demand quality can vary a little between runs.</li>
+      </ul>
+
+      <h3 style="margin-top:26px;font-size:1.2rem;">What you'll pay for</h3>
+      <ul class="prules">
+        <li><b>Editing:</b> a professional editor is the biggest quality difference between self-published and traditional books.</li>
+        <li><b>Cover design:</b> readers judge the cover first, so hire a designer.</li>
+        <li><b>Formatting:</b> interior layout for print and eBook.</li>
+        <li><b>ISBN:</b> in the US, buy your own from Bowker so you're listed as the publisher. Free ISBNs from Amazon only work on Amazon.</li>
+        <li><b>Finding help:</b> <a href="https://reedsy.com" style="color:var(--teal-dark);font-weight:700;">Reedsy</a> lists vetted editors, designers and formatters.</li>
+      </ul>
+      <div class="warn">Watch out for "hybrid" or vanity publishers that charge thousands to publish your book. Some are legitimate, but many overcharge for things you can do yourself. Check reviews before signing anything.</div>
+      <div class="note">Going Amazon-only through KDP Select earns Kindle Unlimited money but keeps you off the USA Today list, which needs sales from multiple retailers.</div>
+      <p class="src">Sources: KDP royalties &middot; KDP price band change &middot; self-publishing royalty rates 2026</p>
+    </div>
+
+    <h3 style="margin-top:36px;font-size:1.3rem;color:var(--navy);">Your homework this week</h3>
+    <ul class="steps">
+      <li>Open your Vercel environment variables and fix anything that needs attention.</li>
+      <li>Run the "Check my keys" prompt and save every Secret in your password manager.</li>
+      <li>Writing a book? Start one AI project for it today, and turn on Grammarly Authorship.</li>
+    </ul>
+    <p class="disc">This guide is for education and isn't legal or publishing advice. Platform rules, royalty rates and list requirements change, so check each one before you rely on it.</p>
+    <a class="btn" href="https://skool.com/leveragingai/about">Join the community &rarr;</a>
+    <p style="margin-top:22px;">Missed a week? <a href="/lives"><b>See all past live sessions &rarr;</b></a></p>
+  </div></section>
+
+  <footer><div class="wrap">Dr. Erin Jacques &middot; Friday Live &middot; December 11 &middot; <a href="/lives" style="color:var(--faint);">All live sessions</a></div></footer>
+
+<script>
+  function copyPrompt(btn){
+    var el = btn.parentElement.querySelector('code');
+    if(!el) return;
+    navigator.clipboard.writeText(el.innerText).then(function(){
+      var o = btn.textContent; btn.textContent = 'Copied!';
+      setTimeout(function(){ btn.textContent = o; }, 1500);
+    });
+  }
+</script>
+</body>
+</html>
