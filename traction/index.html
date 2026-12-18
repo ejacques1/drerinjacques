@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Traction: The 19 Channels · Leveraging AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1A2E; --navy2:#1a3658; --yellow:#FFD93D; --yellow-dark:#E8C12B;
+    --teal:#0DB4DB; --teal-dark:#0A8FAF; --cream:#FAF6EC; --text:#0B1A2E;
+    --soft:#4A5568; --faint:#718096; --line:#E2E8F0; --red:#C0392B;
+    --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --mono:ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#fff;color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+  section{padding:52px 0;border-top:1px solid var(--line);}
+  section.hero{border-top:none;padding:40px 0 40px;}
+  section.cream{background:var(--cream);border-top:none;}
+  .brand{padding:22px 0 0;font-weight:800;letter-spacing:.02em;font-size:1rem;color:var(--navy);}
+  .brand b{color:var(--teal-dark);}
+  .step{color:var(--teal-dark);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin-bottom:12px;}
+  h1{font-size:clamp(2.1rem,5.6vw,3.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.07;margin:0 0 16px;color:var(--navy);}
+  .hl{background:linear-gradient(180deg,transparent 58%,rgba(255,217,61,.75) 58%);padding:0 3px;}
+  h2{font-size:clamp(1.6rem,4.2vw,2.4rem);font-weight:800;letter-spacing:-.02em;margin:0 0 14px;color:var(--navy);}
+  .lead{font-size:clamp(1.18rem,2.6vw,1.5rem);color:var(--navy);font-weight:700;margin:0 0 10px;}
+  p{font-size:clamp(1.06rem,2.2vw,1.24rem);color:var(--soft);margin:0 0 14px;max-width:74ch;}
+  p b{color:var(--navy);}
+  .agenda{list-style:none;padding:0;margin:14px 0 0;counter-reset:ag;}
+  .agenda li{position:relative;padding:11px 0 11px 40px;font-size:clamp(1.1rem,2.3vw,1.32rem);color:var(--navy);font-weight:700;border-bottom:1px solid var(--line);}
+  .agenda li:last-child{border-bottom:none;}
+  .agenda li::before{counter-increment:ag;content:counter(ag);position:absolute;left:0;top:12px;width:26px;height:26px;background:var(--yellow);color:var(--navy);border-radius:50%;font-size:.85rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .prules{list-style:none;padding:0;margin:14px 0 0;}
+  .prules li{position:relative;padding:12px 0 12px 34px;border-bottom:1px solid var(--line);font-size:clamp(1.05rem,2.2vw,1.26rem);color:var(--soft);}
+  .prules li:last-child{border-bottom:none;}
+  .prules li b{color:var(--navy);}
+  .prules li::before{content:"";position:absolute;left:4px;top:20px;width:11px;height:11px;background:var(--yellow);border-radius:50%;}
+  .steps{list-style:none;padding:0;margin:14px 0 0;counter-reset:st;}
+  .steps li{position:relative;padding:12px 0 12px 40px;border-bottom:1px solid var(--line);font-size:clamp(1.05rem,2.2vw,1.26rem);color:var(--soft);}
+  .steps li:last-child{border-bottom:none;}
+  .steps li b{color:var(--navy);}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:13px;width:26px;height:26px;background:var(--yellow);color:var(--navy);border-radius:50%;font-size:.85rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .defn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin:10px 0;}
+  .defn h4{margin:0 0 4px;color:var(--navy);font-size:1.14rem;font-weight:800;}
+  .defn p{margin:0;font-size:1.02rem;color:var(--soft);}
+  .defn .ex{color:var(--teal-dark);font-weight:700;font-size:.96rem;margin-top:7px;}
+  .note{background:var(--cream);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:16px 18px;margin:16px 0;font-size:1.05rem;color:var(--navy);font-weight:600;}
+  section.cream .note{background:#fff;}
+  .warn{background:#fdecea;border:1px solid #f5c6c0;border-left:5px solid var(--red);border-radius:12px;padding:16px 18px;margin:16px 0;font-size:1.05rem;color:var(--navy);font-weight:600;}
+  .countdown{background:var(--navy);border-radius:18px;padding:24px 26px;margin:20px 0 0;color:#fff;}
+  .countdown .big{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:800;line-height:1;color:var(--yellow);letter-spacing:-.02em;}
+  .countdown .cl{font-size:1.1rem;font-weight:700;color:#cbd5e0;margin-top:6px;}
+  .dates{list-style:none;padding:0;margin:14px 0 0;}
+  .dates li{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:clamp(1.02rem,2.1vw,1.2rem);color:var(--soft);}
+  .dates li:last-child{border-bottom:none;}
+  .dates .d{flex:none;width:122px;font-weight:800;color:var(--navy);}
+  .dates li b{color:var(--navy);}
+  .promptbox{background:var(--navy);border-radius:16px;padding:18px 20px;position:relative;margin:16px 0;}
+  .promptbox .pl2{color:var(--yellow);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+  .promptbox code{color:#eaf1fb;font-family:var(--mono);font-size:.98rem;line-height:1.55;display:block;white-space:pre-wrap;padding-right:70px;}
+  .copy{position:absolute;top:16px;right:16px;background:var(--yellow);color:var(--navy);border:none;border-radius:8px;padding:7px 13px;font-weight:800;font-size:.82rem;cursor:pointer;font-family:var(--sans);}
+  .copy:active{transform:translateY(1px);}
+  .cmd{display:inline-block;background:#0f2748;color:#eaf1fb;font-family:var(--mono);border-radius:6px;padding:1px 8px;font-weight:700;font-size:.92em;}
+  .places{list-style:none;padding:0;margin:14px 0 0;counter-reset:pl;}
+  .places li{position:relative;padding:16px 0 16px 46px;border-bottom:1px solid var(--line);font-size:clamp(1.04rem,2.1vw,1.22rem);color:var(--soft);}
+  .places li:last-child{border-bottom:none;}
+  .places li b{color:var(--navy);}
+  .places li::before{counter-increment:pl;content:counter(pl);position:absolute;left:0;top:16px;width:30px;height:30px;background:var(--navy);color:var(--yellow);border-radius:50%;font-size:.95rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .btn{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:800;font-size:1.2rem;text-decoration:none;padding:14px 30px;border-radius:12px;margin-top:12px;box-shadow:0 8px 22px rgba(255,217,61,.4);}
+  .btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:none;margin-right:10px;}
+  .disc{font-size:.95rem;color:var(--faint);margin-top:6px;font-style:italic;}
+  footer{padding:34px 0 60px;color:var(--faint);font-size:.9rem;}
+  .rtable{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:clamp(.98rem,2vw,1.1rem);}
+  .rtable th{text-align:left;color:var(--navy);font-weight:800;padding:10px 10px 10px 0;border-bottom:2px solid var(--navy);}
+  .rtable td{vertical-align:top;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);color:var(--soft);}
+  .rtable td b{color:var(--navy);}
+  .rtable a{color:var(--teal-dark);font-weight:700;}
+  @media(max-width:640px){.rtable thead{display:none}.rtable tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.rtable td{display:block;border:none;padding:3px 0}}
+  blockquote.bq{margin:14px 0;padding:4px 0 4px 20px;border-left:4px solid var(--yellow);font-size:clamp(1.04rem,2.1vw,1.2rem);color:var(--navy);font-style:italic;}
+  blockquote.bq cite{display:block;font-style:normal;font-size:.85rem;color:var(--faint);margin-top:6px;}
+  .bank{margin:30px 0 0;}
+  .bank h3,.co h3,.build h3{font-size:1.3rem;font-weight:800;color:var(--navy);margin:0 0 4px;}
+  .bank .when{font-size:.95rem;color:var(--faint);margin:0 0 6px;}
+  .co{margin:28px 0 0;padding-bottom:20px;border-bottom:1px solid var(--line);}
+  .co:last-child{border-bottom:none;}
+  .src{font-size:.85rem;color:var(--faint);}
+  .src a{color:var(--faint);}
+  .build{margin:34px 0 0;padding-bottom:24px;border-bottom:1px solid var(--line);}
+  .build:last-of-type{border-bottom:none;}
+  .build dl{margin:10px 0 0;display:grid;grid-template-columns:150px 1fr;gap:8px 18px;}
+  .build dt{font-weight:800;color:var(--navy);font-size:1.02rem;}
+  .build dd{margin:0;color:var(--soft);font-size:clamp(1rem,2vw,1.14rem);}
+  .build dd.safe{color:var(--navy);font-weight:600;}
+  @media(max-width:640px){.build dl{grid-template-columns:1fr;gap:2px}.build dd{margin-bottom:8px}}
+  .flowline{font-size:clamp(1.25rem,3vw,1.7rem);font-weight:800;color:var(--navy);line-height:1.35;margin:18px 0;}
+  .flowline span{color:var(--teal-dark);}
+</style>
+<style>
+  .matrix{width:100%;border-collapse:separate;border-spacing:8px;margin:14px 0 0;font-size:clamp(.98rem,2vw,1.12rem);}
+  .matrix th{color:var(--faint);font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:4px 6px;}
+  .matrix td{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;vertical-align:top;color:var(--soft);}
+  .matrix td b{display:block;color:var(--navy);font-size:1.12rem;margin-bottom:2px;}
+  .matrix td.on{background:var(--navy);border-color:var(--navy);color:#cbd5e0;}
+  .matrix td.on b{color:var(--yellow);}
+  .matrix th.rowh{width:110px;}
+  .lesson{display:inline-block;color:var(--teal-dark);font-weight:800;font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;}
+  .theirs{font-size:clamp(1.08rem,2.3vw,1.3rem);color:var(--navy);line-height:1.55;margin:0 0 14px;max-width:70ch;}
+</style>
+</head>
+<body>
+<div style="background:#081d3a;color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:14px;padding:11px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.14);">
+  <a href="/vercel-secrets" style="color:#F4B02E;text-decoration:none;font-weight:800;">&larr; Dec 11 &middot; Vercel Secrets</a>
+  <a href="/lives" style="color:#fff;text-decoration:none;font-weight:800;">&#9776; All Live Sessions</a>
+  <span style="color:#6f83a0;font-weight:700;">Friday Live &middot; Grow</span>
+</div>
+  <div class="wrap"><div class="brand">Dr. Erin Jacques &middot; <b>Friday Live</b></div></div>
+
+  <section class="hero"><div class="wrap">
+    <div class="step">Friday Live &middot; December 18</div>
+    <h1>Traction: <span class="hl">the 19 channels</span>.</h1>
+    <p class="lead">Most startups fail from a lack of customers, not a lack of product.</p>
+    <p>That's the argument of <b><i>Traction</i></b> by Gabriel Weinberg (founder of DuckDuckGo) and Justin Mares. Their fix is to test traction channels on purpose instead of guessing. Today we go through all 19 channels, with real examples and AI prompts, and you leave with your top three to test.</p>
+    <ul class="agenda">
+      <li><a href="#bullseye" style="color:inherit;text-decoration:none;">The Bullseye framework</a></li>
+      <li><a href="#attention" style="color:inherit;text-decoration:none;">Attention channels (1 to 3)</a></li>
+      <li><a href="#paid" style="color:inherit;text-decoration:none;">Paid channels (4 to 6)</a></li>
+      <li><a href="#owned" style="color:inherit;text-decoration:none;">Owned channels (7 to 10)</a></li>
+      <li><a href="#others" style="color:inherit;text-decoration:none;">Growth through others (11 to 15)</a></li>
+      <li><a href="#inperson" style="color:inherit;text-decoration:none;">In-person channels (16 to 19)</a></li>
+      <li><a href="#yourturn" style="color:inherit;text-decoration:none;">Your turn: pick your top three</a></li>
+    </ul>
+  </div></section>
+
+  <section class="cream" id="bullseye"><div class="wrap">
+    <div class="step">The framework</div>
+    <h2>The Bullseye.</h2>
+    <ol class="steps">
+      <li><b>Outer ring: what's possible.</b> Brainstorm one idea for every one of the 19 channels.</li>
+      <li><b>Middle ring: what's probable.</b> Pick the three most promising and run small, cheap tests.</li>
+      <li><b>Inner ring: what's working.</b> Go all in on the one channel that wins, until it stops growing.</li>
+    </ol>
+    <div class="countdown">
+      <div class="big">50 / 50</div>
+      <div class="cl">Their 50% rule: spend half your time on product and half on traction, starting from day one.</div>
+    </div>
+  </div></section>
+
+  <!-- ATTENTION -->
+  <section id="attention"><div class="wrap">
+    <div class="step">Attention channels</div>
+    <h2>1. Targeted blogs</h2>
+    <p>Getting featured on the niche blogs and sites your exact audience already reads.</p>
+    <p><b>From the book:</b> Noah Kagan, an early marketer at Mint, built a list of about 40,000 people before launch by courting top personal-finance blogs. Mint even sponsored some of them with small ads. Codecademy also took off from a single post on Hacker News, a link-sharing site.</p>
+    <h3 style="margin-top:24px;font-size:1.3rem;color:var(--navy);">Step 1: Find the blogs</h3>
+    <div class="promptbox"><div class="pl2">Find the blogs</div><code>I help [audience] with [problem]. Find me ten active blogs or newsletters my audience reads, with the editor's name, how to pitch, and one post idea that would fit each one.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <h3 style="margin-top:24px;font-size:1.3rem;color:var(--navy);">Step 2: Write to the editor</h3>
+    <p>Keep it short:</p>
+    <div class="promptbox"><div class="pl2">Note to the editor</div><code>Hi [Name], loved your post on [topic]. Your readers might like a piece on [specific angle]. I'd write it, no charge. Here are two headline ideas:
+1. [Headline one]
+2. [Headline two]</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+
+    <h2 style="margin-top:48px;">2. Publicity</h2>
+    <p>Earned coverage in newspapers, magazines and big news sites.</p>
+    <p><b>From the book:</b> Ryan Holiday, author of <i>Trust Me, I'm Lying</i>, explains "trading up the chain." You start with small blogs, because bigger outlets pick up their stories. Jason Kincaid, a former TechCrunch writer, explains what makes reporters care: big numbers, a real story and a reason to write it now.</p>
+    <h3 style="margin-top:24px;font-size:1.3rem;color:var(--navy);">Start small, then trade up</h3>
+    <p>Don't pitch the biggest outlet first. Get picked up by a niche blog, newsletter, podcast or local news site first, because reporters at bigger outlets read those for story ideas.</p>
+    <ol class="steps">
+      <li>Niche newsletters, podcasts and blogs in your field</li>
+      <li>Local news and trade publications</li>
+      <li>Mid-size and national outlets, once you have coverage to point to</li>
+    </ol>
+    <h3 style="margin-top:24px;font-size:1.3rem;color:var(--navy);">Bring the angle</h3>
+    <p>Reporters don't cover you, they cover a story. Hand them one that is surprising or goes against what people expect, and give them a reason to run it now. Use a number, a surprise, or a tie-in to this week's news.</p>
+    <div class="note">Example from the book, DuckDuckGo.<br>Weak: "A new search engine just launched."<br>Strong: "A tiny startup is taking on Google by promising not to track you."<br>Reporters covered it as a David-versus-Goliath story with a privacy hook, and interest spiked when government surveillance was in the news.</div>
+    <h3 style="margin-top:24px;font-size:1.3rem;color:var(--navy);">Where to find reporters</h3>
+    <ul class="prules">
+      <li><b><a href="https://www.helpareporter.com" style="color:var(--navy);">HARO</a>:</b> reporters post what they need, and you reply with a quick quote. It shut down in 2024 and has since been relaunched, so check that it's live.</li>
+      <li><b><a href="https://www.sourceofsources.com" style="color:var(--navy);">Source of Sources</a>:</b> a free daily email of reporter requests, from HARO's original founder.</li>
+      <li><b><a href="https://www.qwoted.com" style="color:var(--navy);">Qwoted</a>:</b> build an expert profile and get matched with reporters who need sources. It has a free plan.</li>
+      <li><b><a href="https://featured.com" style="color:var(--navy);">Featured</a>:</b> answer expert questions that get published in articles, with a link back to you.</li>
+      <li><b><a href="https://muckrack.com" style="color:var(--navy);">Muck Rack</a>:</b> a database of journalists. Search a topic to see who covers it, what they've written and how to reach them. The full version is pricey, but some searching is free.</li>
+      <li><b><a href="https://www.podmatch.com" style="color:var(--navy);">PodMatch</a>:</b> matches you with podcast hosts looking for guests.</li>
+      <li><b>#journorequest on X and Bluesky:</b> reporters post requests for sources under this hashtag. Reply fast, since deadlines are often the same day.</li>
+    </ul>
+    <h3 style="margin-top:24px;font-size:1.3rem;color:var(--navy);">Pitch template</h3>
+    <div class="promptbox"><div class="pl2">Pitch a reporter</div><code>Subject: [The surprising angle in one line]
+
+Hi [Name], I liked your piece on [their recent article]. [One sentence with the surprising angle and a number.] [One sentence on why it matters right now.] I'm [who you are and why you can speak to this]. Happy to share details or hop on a quick call.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <p>Keep it under five sentences, and follow up once if you don't hear back.</p>
+
+    <h2 style="margin-top:48px;">3. Unconventional PR</h2>
+    <p>Stunts and surprises that get people talking, plus going far out of your way for customers.</p>
+    <p><b>Examples:</b> Blendtec, the blender company, made "Will It Blend?" videos of its founder blending iPhones and golf balls. They went viral and sales jumped. WePay dropped a 600-pound block of ice at a PayPal developer conference, poking fun at PayPal freezing people's accounts.</p>
+    <div class="promptbox"><div class="pl2">Come up with your own stunt</div><code>I help [audience] with [problem]. Research my top competitors and find what customers complain about most. For context, WePay's ice block at PayPal's conference is an unconventional PR stunt from the book Traction, and there are others you might look up. Blendtec's "Will It Blend?" videos are another one that's not in the book. Those cost real money. Give me five cheaper stunts in that spirit that poke at my competitors' weaknesses.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+  </div></section>
+
+  <!-- PAID -->
+  <section class="cream" id="paid"><div class="wrap">
+    <div class="step">Paid channels</div>
+    <h2>4. Search engine marketing (SEM)</h2>
+    <p>Paid ads on Google and Bing that show up when people search for specific keywords.</p>
+    <p><b>From the book:</b> Matthew Monahan of Inflection, the company behind Archives.com, grew mostly on search ads. They tested many keywords and tracked exactly what each new customer cost.</p>
+    <h3 style="margin-top:24px;font-size:1.3rem;color:var(--navy);">How to test search ads</h3>
+    <p><b>Start tiny.</b> Pick five to ten very specific searches your buyer types, like "AI course for teachers," not just "AI." Send them to one simple page with one offer. Spend about <b>$10 a day</b>, and after a month keep only the keywords that turned into sign-ups.</p>
+    <div class="promptbox"><div class="pl2">Find your search phrases</div><code>I sell [offer] to [audience]. Give me ten specific Google search phrases my buyers type when they're ready to buy, not just browsing. For each, give a short ad headline and say which one to test first on a $10 a day budget.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+
+    <h2 style="margin-top:48px;">5. Social and display ads</h2>
+    <p>Paid ads on social platforms and banner ads across websites. These are best for awareness and for retargeting people who already visited.</p>
+    <p><b>From the book:</b> Nikhil Sethi, founder of Adaptly, explains how social ads work best when they start a conversation rather than push a hard sale.</p>
+    <p>Social ads reach people based on <b>who they are</b>, not what they're searching. Google catches people already looking. Meta finds people who fit your buyer, even if they aren't looking yet.</p>
+    <div class="note">Strategy: take a post that already did well organically and put money behind it. People have already shown they like it, so it's a safer bet than a brand-new ad.</div>
+
+    <h2 style="margin-top:48px;">6. Offline ads</h2>
+    <p>Billboards, radio, TV, print, direct mail and podcast sponsorships.</p>
+    <p><b>From the book:</b> Gabriel did this himself. DuckDuckGo put up a billboard in San Francisco calling out Google for tracking users, and it drew a wave of press. Steve Welch of DreamIt Ventures explains how to test offline ads cheaply in smaller markets first.</p>
+    <h3 style="margin-top:24px;font-size:1.3rem;color:var(--navy);">How to test offline ads</h3>
+    <p>Start cheap and local, and always use a special code or link so you know whether it worked.</p>
+    <p><b>Digital billboards are now within reach.</b> On <a href="https://www.blipbillboards.com" style="color:var(--teal-dark);font-weight:700;">Blip</a>, you pay per display and set your own budget, so you can run an ad for a single day. Your ad rotates with others for a few seconds at a time. Blip even has Times Square screens, starting around $300 a day at the low end (check current pricing).</p>
+    <div class="note">Make the billboard work twice: be there when your ad shows up, take pictures in front of it, and post them.</div>
+  </div></section>
+
+  <!-- OWNED -->
+  <section id="owned"><div class="wrap">
+    <div class="step">Owned channels</div>
+    <h2>7. SEO and AI search</h2>
+    <p>Showing up in search results for free, either by winning big keywords or by owning many small "long-tail" ones.</p>
+    <p><b>From the book:</b> Rand Fishkin of Moz explains both approaches. Patrick McKenzie built Bingo Card Creator by making hundreds of pages for small searches like "animal bingo cards." Each one pulled in teachers looking for exactly that.</p>
+    <h3 style="margin-top:24px;font-size:1.3rem;color:var(--navy);">How to show up in Google and AI search</h3>
+    <p>Answer the exact questions your buyers ask, clearly, on your own pages, such as an FAQ section or posts. Use short, direct answers, real examples and your name on it. Google ranks that, and AI tools like ChatGPT quote it.</p>
+    <div class="promptbox"><div class="pl2">Find their real questions</div><code>I help [audience] with [problem]. Search Reddit, Quora and other forums for the real questions they ask before buying. List the top twenty, quoting each question word for word with a link to where you found it. Then write a short, direct answer to each that I can use in an FAQ section or a post.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+
+    <h2 style="margin-top:48px;">8. Content marketing</h2>
+    <p>Your own blog, videos or posts that attract people steadily over time. Useful content people find and share on their own, which keeps working for you long after you post it. You don't pay per view: a blog on your own site, YouTube or Instagram videos.</p>
+    <p><b>From the book:</b> Sam Yagan of OkCupid used OkTrends, a blog of surprising findings from the site's own data, which went viral again and again.</p>
+    <div class="promptbox"><div class="pl2">Turn your data into content</div><code>I run [site] and collect [kind of data, like health metrics]. Look at what I track and suggest ten surprising questions my data could answer, the kind people would share. For each, give a blog headline and what I'd need to pull from my data.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <div class="warn">Privacy note: share only totals across many users, never anything that points to one person. This matters most with health data.</div>
+
+    <h2 style="margin-top:48px;">9. Email marketing</h2>
+    <p>Using your list to bring people in, get them active and keep them coming back.</p>
+
+    <h2 style="margin-top:48px;">10. Engineering as marketing</h2>
+    <p>Building free tools that attract potential customers.</p>
+    <p><b>From the book:</b> Dharmesh Shah of HubSpot built Website Grader, which millions of people used to check their sites, and many became leads. Moz offers free SEO tools the same way.</p>
+    <div class="promptbox"><div class="pl2">Find your free tool</div><code>I help [audience] with [problem]. Research what they search for and complain about online. Suggest five small, free tools I could build, like a calculator, quiz or checker, that solve one problem fast. For each, say what it does and how it leads them to my paid offer.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+  </div></section>
+
+  <!-- OTHERS -->
+  <section class="cream" id="others"><div class="wrap">
+    <div class="step">Growth through others</div>
+    <h2>11. Viral marketing</h2>
+    <p>Every user brings in more users.</p>
+    <p><b>From the book:</b> Andrew Chen explains the viral loop and the "viral coefficient" (how many new users each user brings in). Hotmail added a "get your free email" line to every message sent. Dropbox gave extra free storage for referrals. PayPal paid people cash to sign up and to refer friends.</p>
+
+    <h2 style="margin-top:48px;">12. Business development</h2>
+    <p>Partnerships where both companies win, like distribution deals and co-branding.</p>
+    <p><b>From the book:</b> Paul English, cofounder of Kayak, grew the company through a deal to power travel search on AOL. DuckDuckGo grew by becoming a built-in search option in browsers.</p>
+
+    <h2 style="margin-top:48px;">13. Sales</h2>
+    <p>Direct, one-to-one selling to customers. This matters most for higher-priced or B2B products, and it is where cold outreach lives. (Missed it? See the <a href="/cold-outreach" style="color:var(--teal-dark);font-weight:700;">Dec 4 cold outreach live</a>.)</p>
+    <p><b>From the book:</b> David Skok of Matrix Partners explains building a repeatable sales process. The book also leans on Neil Rackham's <b>SPIN Selling</b> method: ask about the Situation, the Problem, its Implications and the Need-payoff.</p>
+
+    <h2 style="margin-top:48px;">14. Affiliate programs</h2>
+    <p>Paying partners a commission for every sale they send you.</p>
+    <p><b>From the book:</b> Kris Jones, founder of the affiliate network Pepperjam, explains how to recruit and manage affiliates. Amazon Associates is the classic example.</p>
+    <h3 style="margin-top:24px;font-size:1.3rem;color:var(--navy);">How to set up affiliates</h3>
+    <p>Affiliates won't sell well on their own, so you have to recruit and train them.</p>
+    <ul class="prules">
+      <li><b>Recruit:</b> reach out to happy customers first. They usually make better affiliates than strangers.</li>
+      <li><b>Swipe kit:</b> give them ready-made posts, emails, a demo video and their link.</li>
+      <li><b>Onboarding:</b> hold a quick call so they actually understand the product.</li>
+    </ul>
+
+    <h2 style="margin-top:48px;">15. Existing platforms</h2>
+    <p>Riding on a huge platform where your users already spend time, such as app stores, Facebook or Instagram.</p>
+    <p><b>From the book:</b> Airbnb let hosts cross-post listings to Craigslist. Zynga grew on Facebook. Evernote got featured in Apple's App Store.</p>
+  </div></section>
+
+  <!-- IN PERSON -->
+  <section id="inperson"><div class="wrap">
+    <div class="step">In-person channels</div>
+    <h2>16. Trade shows</h2>
+    <p>Industry events where buyers, partners and press all gather in one place.</p>
+    <p><b>From the book:</b> Brian Riley of SureStop, a bike-brake company, landed key partnerships at Interbike, a major cycling trade show.</p>
+
+    <h2 style="margin-top:48px;">17. Offline events</h2>
+    <p>Hosting your own meetups, conferences or parties.</p>
+    <p><b>From the book:</b> Rob Walling built MicroConf, a conference for small software founders, into a community engine. Twitter took off at SXSW 2007 by putting big screens of live tweets in the hallways.</p>
+
+    <h2 style="margin-top:48px;">18. Speaking engagements</h2>
+    <p>Giving talks to build authority and attract customers.</p>
+    <p><b>From the book:</b> Dan Martell, founder of Clarity, explains how to get booked and tell a story from the stage. Eric Ries spread <i>The Lean Startup</i> largely through talks.</p>
+
+    <h2 style="margin-top:48px;">19. Community building</h2>
+    <p>Getting your users to connect with each other, so they help each other and recruit new people.</p>
+    <p><b>From the book:</b> Alexis Ohanian, cofounder of Reddit, and Jeff Atwood, cofounder of Stack Overflow, explain how they grew around engaged communities. Wikipedia is the biggest example.</p>
+  </div></section>
+
+  <!-- YOUR TURN -->
+  <section class="cream" id="yourturn"><div class="wrap">
+    <div class="step">Your challenge</div>
+    <h2>Your turn: pick your top three.</h2>
+    <p>Write one idea for every channel above, even the ones that seem like a stretch. Then circle the three you could test this month for <b>under $100 and a few hours each.</b></p>
+    <ul class="steps">
+      <li>One idea written for all 19 channels</li>
+      <li>Top three channels picked</li>
+      <li>One small test planned for each, with a number that counts as success</li>
+    </ul>
+    <p class="src" style="margin-top:14px;">Source: Gabriel Weinberg and Justin Mares, <i>Traction: How Any Startup Can Achieve Explosive Customer Growth</i>.</p>
+    <a class="btn" href="https://skool.com/leveragingai/about">Join the community &rarr;</a>
+    <p style="margin-top:22px;">Missed a week? <a href="/lives"><b>See all past live sessions &rarr;</b></a></p>
+  </div></section>
+
+  <footer><div class="wrap">Dr. Erin Jacques &middot; Friday Live &middot; December 18 &middot; <a href="/lives" style="color:var(--faint);">All live sessions</a></div></footer>
+
+<script>
+  function copyPrompt(btn){
+    var el = btn.parentElement.querySelector('code');
+    if(!el) return;
+    navigator.clipboard.writeText(el.innerText).then(function(){
+      var o = btn.textContent; btn.textContent = 'Copied!';
+      setTimeout(function(){ btn.textContent = o; }, 1500);
+    });
+  }
+</script>
+</body>
+</html>
