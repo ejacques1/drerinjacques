@@ -110,6 +110,10 @@
   .matrix th.rowh{width:110px;}
   .lesson{display:inline-block;color:var(--teal-dark);font-weight:800;font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;}
   .theirs{font-size:clamp(1.08rem,2.3vw,1.3rem);color:var(--navy);line-height:1.55;margin:0 0 14px;max-width:70ch;}
+  .bookhero{display:flex;gap:32px;align-items:center;margin-bottom:10px;}
+  .bookhero>div{flex:1;}
+  .bookhero img{flex:none;width:190px;height:auto;border-radius:4px;box-shadow:0 14px 34px rgba(11,26,46,.25);}
+  @media(max-width:640px){.bookhero{flex-direction:column-reverse;align-items:flex-start;gap:20px}.bookhero img{width:150px}}
 </style>
 </head>
 <body>
@@ -121,9 +125,14 @@
   <div class="wrap"><div class="brand">Dr. Erin Jacques &middot; <b>Friday Live</b></div></div>
 
   <section class="hero"><div class="wrap">
-    <div class="step">Friday Live &middot; December 18</div>
-    <h1>Traction: <span class="hl">the 19 channels</span>.</h1>
-    <p class="lead">Most startups fail from a lack of customers, not a lack of product.</p>
+    <div class="bookhero">
+      <div>
+        <div class="step">Friday Live &middot; December 18</div>
+        <h1>Traction: <span class="hl">the 19 channels</span>.</h1>
+        <p class="lead">Most startups fail from a lack of customers, not a lack of product.</p>
+      </div>
+      <img src="/traction/traction-book.jpg" alt="Traction: How Any Startup Can Achieve Explosive Customer Growth, by Gabriel Weinberg and Justin Mares" width="331" height="500">
+    </div>
     <p>That's the argument of <b><i>Traction</i></b> by Gabriel Weinberg (founder of DuckDuckGo) and Justin Mares. Their fix is to test traction channels on purpose instead of guessing. Today we go through all 19 channels, with real examples and AI prompts, and you leave with your top three to test.</p>
     <ul class="agenda">
       <li><a href="#bullseye" style="color:inherit;text-decoration:none;">The Bullseye framework</a></li>
