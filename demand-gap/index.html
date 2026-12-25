@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Find Where Demand Is Higher Than Supply · Leveraging AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1A2E; --navy2:#1a3658; --yellow:#FFD93D; --yellow-dark:#E8C12B;
+    --teal:#0DB4DB; --teal-dark:#0A8FAF; --cream:#FAF6EC; --text:#0B1A2E;
+    --soft:#4A5568; --faint:#718096; --line:#E2E8F0; --red:#C0392B;
+    --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --mono:ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#fff;color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+  section{padding:52px 0;border-top:1px solid var(--line);}
+  section.hero{border-top:none;padding:40px 0 40px;}
+  section.cream{background:var(--cream);border-top:none;}
+  .brand{padding:22px 0 0;font-weight:800;letter-spacing:.02em;font-size:1rem;color:var(--navy);}
+  .brand b{color:var(--teal-dark);}
+  .step{color:var(--teal-dark);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin-bottom:12px;}
+  h1{font-size:clamp(2.1rem,5.6vw,3.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.07;margin:0 0 16px;color:var(--navy);}
+  .hl{background:linear-gradient(180deg,transparent 58%,rgba(255,217,61,.75) 58%);padding:0 3px;}
+  h2{font-size:clamp(1.6rem,4.2vw,2.4rem);font-weight:800;letter-spacing:-.02em;margin:0 0 14px;color:var(--navy);}
+  .lead{font-size:clamp(1.18rem,2.6vw,1.5rem);color:var(--navy);font-weight:700;margin:0 0 10px;}
+  p{font-size:clamp(1.06rem,2.2vw,1.24rem);color:var(--soft);margin:0 0 14px;max-width:74ch;}
+  p b{color:var(--navy);}
+  .agenda{list-style:none;padding:0;margin:14px 0 0;counter-reset:ag;}
+  .agenda li{position:relative;padding:11px 0 11px 40px;font-size:clamp(1.1rem,2.3vw,1.32rem);color:var(--navy);font-weight:700;border-bottom:1px solid var(--line);}
+  .agenda li:last-child{border-bottom:none;}
+  .agenda li::before{counter-increment:ag;content:counter(ag);position:absolute;left:0;top:12px;width:26px;height:26px;background:var(--yellow);color:var(--navy);border-radius:50%;font-size:.85rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .prules{list-style:none;padding:0;margin:14px 0 0;}
+  .prules li{position:relative;padding:12px 0 12px 34px;border-bottom:1px solid var(--line);font-size:clamp(1.05rem,2.2vw,1.26rem);color:var(--soft);}
+  .prules li:last-child{border-bottom:none;}
+  .prules li b{color:var(--navy);}
+  .prules li::before{content:"";position:absolute;left:4px;top:20px;width:11px;height:11px;background:var(--yellow);border-radius:50%;}
+  .steps{list-style:none;padding:0;margin:14px 0 0;counter-reset:st;}
+  .steps li{position:relative;padding:12px 0 12px 40px;border-bottom:1px solid var(--line);font-size:clamp(1.05rem,2.2vw,1.26rem);color:var(--soft);}
+  .steps li:last-child{border-bottom:none;}
+  .steps li b{color:var(--navy);}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:13px;width:26px;height:26px;background:var(--yellow);color:var(--navy);border-radius:50%;font-size:.85rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .defn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin:10px 0;}
+  .defn h4{margin:0 0 4px;color:var(--navy);font-size:1.14rem;font-weight:800;}
+  .defn p{margin:0;font-size:1.02rem;color:var(--soft);}
+  .defn .ex{color:var(--teal-dark);font-weight:700;font-size:.96rem;margin-top:7px;}
+  .note{background:var(--cream);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:16px 18px;margin:16px 0;font-size:1.05rem;color:var(--navy);font-weight:600;}
+  section.cream .note{background:#fff;}
+  .warn{background:#fdecea;border:1px solid #f5c6c0;border-left:5px solid var(--red);border-radius:12px;padding:16px 18px;margin:16px 0;font-size:1.05rem;color:var(--navy);font-weight:600;}
+  .countdown{background:var(--navy);border-radius:18px;padding:24px 26px;margin:20px 0 0;color:#fff;}
+  .countdown .big{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:800;line-height:1;color:var(--yellow);letter-spacing:-.02em;}
+  .countdown .cl{font-size:1.1rem;font-weight:700;color:#cbd5e0;margin-top:6px;}
+  .dates{list-style:none;padding:0;margin:14px 0 0;}
+  .dates li{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:clamp(1.02rem,2.1vw,1.2rem);color:var(--soft);}
+  .dates li:last-child{border-bottom:none;}
+  .dates .d{flex:none;width:122px;font-weight:800;color:var(--navy);}
+  .dates li b{color:var(--navy);}
+  .promptbox{background:var(--navy);border-radius:16px;padding:18px 20px;position:relative;margin:16px 0;}
+  .promptbox .pl2{color:var(--yellow);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+  .promptbox code{color:#eaf1fb;font-family:var(--mono);font-size:.98rem;line-height:1.55;display:block;white-space:pre-wrap;padding-right:70px;}
+  .copy{position:absolute;top:16px;right:16px;background:var(--yellow);color:var(--navy);border:none;border-radius:8px;padding:7px 13px;font-weight:800;font-size:.82rem;cursor:pointer;font-family:var(--sans);}
+  .copy:active{transform:translateY(1px);}
+  .cmd{display:inline-block;background:#0f2748;color:#eaf1fb;font-family:var(--mono);border-radius:6px;padding:1px 8px;font-weight:700;font-size:.92em;}
+  .places{list-style:none;padding:0;margin:14px 0 0;counter-reset:pl;}
+  .places li{position:relative;padding:16px 0 16px 46px;border-bottom:1px solid var(--line);font-size:clamp(1.04rem,2.1vw,1.22rem);color:var(--soft);}
+  .places li:last-child{border-bottom:none;}
+  .places li b{color:var(--navy);}
+  .places li::before{counter-increment:pl;content:counter(pl);position:absolute;left:0;top:16px;width:30px;height:30px;background:var(--navy);color:var(--yellow);border-radius:50%;font-size:.95rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .btn{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:800;font-size:1.2rem;text-decoration:none;padding:14px 30px;border-radius:12px;margin-top:12px;box-shadow:0 8px 22px rgba(255,217,61,.4);}
+  .btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:none;margin-right:10px;}
+  .disc{font-size:.95rem;color:var(--faint);margin-top:6px;font-style:italic;}
+  footer{padding:34px 0 60px;color:var(--faint);font-size:.9rem;}
+  .rtable{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:clamp(.98rem,2vw,1.1rem);}
+  .rtable th{text-align:left;color:var(--navy);font-weight:800;padding:10px 10px 10px 0;border-bottom:2px solid var(--navy);}
+  .rtable td{vertical-align:top;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);color:var(--soft);}
+  .rtable td b{color:var(--navy);}
+  .rtable a{color:var(--teal-dark);font-weight:700;}
+  @media(max-width:640px){.rtable thead{display:none}.rtable tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.rtable td{display:block;border:none;padding:3px 0}}
+  blockquote.bq{margin:14px 0;padding:4px 0 4px 20px;border-left:4px solid var(--yellow);font-size:clamp(1.04rem,2.1vw,1.2rem);color:var(--navy);font-style:italic;}
+  blockquote.bq cite{display:block;font-style:normal;font-size:.85rem;color:var(--faint);margin-top:6px;}
+  .bank{margin:30px 0 0;}
+  .bank h3,.co h3,.build h3{font-size:1.3rem;font-weight:800;color:var(--navy);margin:0 0 4px;}
+  .bank .when{font-size:.95rem;color:var(--faint);margin:0 0 6px;}
+  .co{margin:28px 0 0;padding-bottom:20px;border-bottom:1px solid var(--line);}
+  .co:last-child{border-bottom:none;}
+  .src{font-size:.85rem;color:var(--faint);}
+  .src a{color:var(--faint);}
+  .build{margin:34px 0 0;padding-bottom:24px;border-bottom:1px solid var(--line);}
+  .build:last-of-type{border-bottom:none;}
+  .build dl{margin:10px 0 0;display:grid;grid-template-columns:150px 1fr;gap:8px 18px;}
+  .build dt{font-weight:800;color:var(--navy);font-size:1.02rem;}
+  .build dd{margin:0;color:var(--soft);font-size:clamp(1rem,2vw,1.14rem);}
+  .build dd.safe{color:var(--navy);font-weight:600;}
+  @media(max-width:640px){.build dl{grid-template-columns:1fr;gap:2px}.build dd{margin-bottom:8px}}
+  .flowline{font-size:clamp(1.25rem,3vw,1.7rem);font-weight:800;color:var(--navy);line-height:1.35;margin:18px 0;}
+  .flowline span{color:var(--teal-dark);}
+</style>
+<style>
+  .defs{list-style:none;padding:0;margin:18px 0;}
+  .defs li{padding:12px 0;border-bottom:1px solid var(--line);font-size:1.08rem;color:var(--soft);}
+  .defs li b{color:var(--navy);display:inline-block;min-width:90px;}
+  .good{color:var(--soft);font-size:1.02rem;margin:10px 0 0;}
+  .good b{color:var(--teal-dark);}
+  h3.sub{margin-top:28px;font-size:1.3rem;color:var(--navy);}
+</style>
+</head>
+<body>
+<div style="background:#081d3a;color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:14px;padding:11px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.14);">
+  <a href="/traction" style="color:#F4B02E;text-decoration:none;font-weight:800;">&larr; Dec 18 &middot; Traction</a>
+  <a href="/lives" style="color:#fff;text-decoration:none;font-weight:800;">&#9776; All Live Sessions</a>
+  <span style="color:#6f83a0;font-weight:700;">Friday Live &middot; Launch</span>
+</div>
+  <div class="wrap"><div class="brand">Dr. Erin Jacques &middot; <b>Friday Live</b></div></div>
+
+  <section class="hero"><div class="wrap">
+    <div class="step">Friday Live &middot; December 25</div>
+    <h1>Find where <span class="hl">demand is higher than supply</span>.</h1>
+    <p class="lead">Look for a service lots of people want in a place where few businesses offer it. Then build a simple website that answers those people, so they contact you.</p>
+    <ul class="defs">
+      <li><b>Demand</b> is how many people are searching for a service in that place.</li>
+      <li><b>Supply</b> is how many businesses in that place offer it.</li>
+      <li><b>The gap</b> is where demand is high and supply is low.</li>
+    </ul>
+    <p>You can keep the leads for your own business or sell them to a business that does the work. The steps are the same until someone contacts you.</p>
+    <ul class="agenda">
+      <li><a href="#start" style="color:inherit;text-decoration:none;">Before you start</a></li>
+      <li><a href="#step1" style="color:inherit;text-decoration:none;">Find the gap</a></li>
+      <li><a href="#step2" style="color:inherit;text-decoration:none;">Prove the gap is real</a></li>
+      <li><a href="#step3" style="color:inherit;text-decoration:none;">Get and buy the web address</a></li>
+      <li><a href="#step5" style="color:inherit;text-decoration:none;">Build a website that gets found</a></li>
+      <li><a href="#step6" style="color:inherit;text-decoration:none;">Add a free lead magnet</a></li>
+      <li><a href="#step7" style="color:inherit;text-decoration:none;">Get people to it</a></li>
+      <li><a href="#lead" style="color:inherit;text-decoration:none;">When a lead comes in</a></li>
+    </ul>
+  </div></section>
+
+  <section class="cream" id="start"><div class="wrap">
+    <div class="step">Before you start</div>
+    <h2>Pick one AI and stay in one chat.</h2>
+    <p>These prompts work in <a href="https://grok.com">Grok</a>, <a href="https://claude.ai">Claude</a> or <a href="https://chatgpt.com">ChatGPT</a>. Pick one and stay in the same chat the whole way through, so it remembers what it found.</p>
+    <ol class="steps">
+      <li><b>Turn on web search.</b> Without it, the AI may guess at the numbers.</li>
+      <li><b>Pick your industry.</b> It could be home repair, wellness, pets, tutoring or anything else. If you don't have one, write "any industry."</li>
+      <li><b>Pick your place.</b> Use your city and state, or anywhere you want to look.</li>
+    </ol>
+    <div class="note">In each prompt, change the words in [BRACKETS] before you send it.</div>
+  </div></section>
+
+  <section id="step1"><div class="wrap">
+    <div class="step">Step 1</div>
+    <h2>Find the gap.</h2>
+    <div class="promptbox"><div class="pl2">Find the gap</div><code>I want you to find a place and a service in [YOUR INDUSTRY] that has more demand than supply.
+
+Demand means how many people are searching for that service in that place. Supply means how many businesses there offer it.
+
+Look in [YOUR CITY, STATE] and the towns around it. Check as many combinations of town and service as you can. Give me the top 25 where a lot of people are searching and few businesses offer it.
+
+Do all the research yourself. Don't send me to another tool.
+
+Put them in a table, ranked. For each one, show me:
+- the exact words people type most when they search for it
+- the demand: how many searches a month, or your best estimate
+- the supply: how many businesses offer it
+- how many searches there are for each business
+- your evidence, with links
+- how sure you are: high, medium or low</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <p class="good"><b>A good answer</b> shows a lot of searches for each business, and links that back it up.</p>
+  </div></section>
+
+  <section class="cream" id="step2"><div class="wrap">
+    <div class="step">Step 2</div>
+    <h2>Make it prove the gap is real.</h2>
+    <div class="promptbox"><div class="pl2">Prove it</div><code>Prove to me that your top 3 are real. For each one, show me:
+
+1. Evidence of demand: published search numbers, what Google suggests when people type it, questions people ask online, recent reviews, waitlists or job posts. Include links.
+2. Evidence of supply: the name and link of every business that offers it in that town or close enough to serve it.
+3. A comparison: how many businesses offer it in another town about the same size.
+
+If the evidence is weak, drop it and check the next one on your list.
+
+Then pick the winner. Tell me the place, the service, the exact words people type most, and why it won.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <p class="good"><b>A good answer</b> names real businesses and real questions you can click on. Open a few of the links to make sure they say what the AI says they do.</p>
+  </div></section>
+
+  <section id="step3"><div class="wrap">
+    <div class="step">Steps 3 and 4</div>
+    <h2>Get the best web address.</h2>
+    <div class="promptbox"><div class="pl2">Web address ideas</div><code>Use the winner you picked. Give me 10 web addresses made from the name of the town and the exact words people type most, like TownService.com.
+
+Put the closest match to the search first. Keep them easy to spell. Leave out any that use the name of a business that already exists. Check which ones look available, and tell me which one to buy first.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <h3 class="sub">Buy the web address</h3>
+    <ol class="steps">
+      <li>Go to <a href="https://www.godaddy.com">GoDaddy</a> and type in the AI's first pick.</li>
+      <li>If it's taken, try the next one on your list.</li>
+      <li>Check the price for the first year and the price when it renews.</li>
+      <li>Buy only the web address. You don't need the extras to get started.</li>
+    </ol>
+  </div></section>
+
+  <section class="cream" id="step5"><div class="wrap">
+    <div class="step">Step 5</div>
+    <h2>Build a website that gets found.</h2>
+    <div class="promptbox"><div class="pl2">Build the website</div><code>Build me a website for the winner you picked. My web address is [YOUR WEB ADDRESS].
+
+Optimize it for Google (SEO) and for AI answers in ChatGPT, Claude and Grok (AEO). Use the exact words people search and everything else you found in this chat.
+
+Include:
+- frequently asked questions, using the real questions people ask, with short, clear answers
+- a button to call [YOUR PHONE NUMBER]
+- a form that sends their information to [YOUR EMAIL]
+- a line that says [CHOOSE ONE: "We do this work ourselves" / "We connect you with a local business that does this work"]
+
+Don't make up reviews, prices, licenses or years in business.
+
+When it's done, walk me through putting it online, one step at a time.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <h3 class="sub">Then have the AI check its own work</h3>
+    <div class="promptbox"><div class="pl2">Check its work</div><code>Check the website you just made. What would stop it from showing up on Google or in AI answers? Fix those things.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <div class="note">Before you share it, open it on your phone, tap the call button and send yourself a test through the form.</div>
+  </div></section>
+
+  <section id="step6"><div class="wrap">
+    <div class="step">Step 6</div>
+    <h2>Add a free lead magnet.</h2>
+    <p>Most people won't call the first time they visit. Give them something free that helps them right now, and they'll leave their email to get it. In the same chat, send this:</p>
+    <div class="promptbox"><div class="pl2">Lead magnet idea</div><code>Most people who visit my website won't be ready to call yet. Use the questions they ask most to come up with a free AI coach that would help them right now.
+
+Describe it in one sentence I can paste into ChatifyIT, like this: "Build me a free AI coach that helps [WHO] with [WHAT]." Then write the words for the button on my website.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <ol class="steps">
+      <li>Go to <a href="https://chatifyit.com">ChatifyIT</a> and paste in the sentence. It builds your lead magnet and asks people for their email.</li>
+      <li>Try it yourself, then copy the link.</li>
+      <li>Go back to your chat and send: "Add a button near the top of my website that opens this link: [YOUR CHATIFYIT LINK]."</li>
+    </ol>
+    <p>Now you can follow up by email with the people who weren't ready to call.</p>
+  </div></section>
+
+  <section class="cream" id="step7"><div class="wrap">
+    <div class="step">Step 7</div>
+    <h2>Get people to it.</h2>
+    <div class="promptbox"><div class="pl2">First visitors</div><code>Help me get the first people to this website.
+
+1. Find the local groups, pages and places where people are asking for this service now. Include links.
+2. Write 3 helpful posts I can share there. Answer a question first and mention the website second.
+3. Give me 10 more questions people are asking, and write a page for each one.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <div class="note">Showing up on Google can take weeks or longer, so start with the local groups. Read each group's rules before you post.</div>
+  </div></section>
+
+  <section id="lead"><div class="wrap">
+    <div class="step">When a lead comes in</div>
+    <h2>Keep it or sell it.</h2>
+    <p>This is the only step that changes, depending on what you want to do with the lead.</p>
+    <h3 class="sub">If you're keeping it</h3>
+    <div class="promptbox"><div class="pl2">Reply to the lead</div><code>Someone contacted me about [SERVICE] in [TOWN]. They said: [PASTE THEIR MESSAGE].
+
+Write a short, friendly reply that answers their question and offers two times to talk.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <h3 class="sub">If you're selling it</h3>
+    <p>Find the business before you share your website, so people get a real answer when they reach out.</p>
+    <div class="promptbox"><div class="pl2">Find a buyer</div><code>I have a website that brings in people looking for [SERVICE] in [TOWN]. I want to send them to one good local business for a flat monthly fee.
+
+1. List the businesses that could do this work, with links, reviews and how to contact them.
+2. Tell me which 5 to talk to first and why.
+3. Write a short message to each one. Offer to send the first few leads free so they can see if they're good.
+4. Tell me what to ask before I agree on a price.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <div class="warn">Tell people on the website that you'll pass their information to a local business. Some services need a license, so check that the business has one.</div>
+  </div></section>
+
+  <section class="cream"><div class="wrap">
+    <div class="step">Your challenge</div>
+    <h2>Your turn.</h2>
+    <ul class="steps">
+      <li>Your gap found and proven</li>
+      <li>Your web address bought</li>
+      <li>Your website live with a call button, a form and a lead magnet</li>
+    </ul>
+    <a class="btn" href="https://skool.com/leveragingai/about">Join the community &rarr;</a>
+    <p style="margin-top:22px;">Missed a week? <a href="/lives"><b>See all past live sessions &rarr;</b></a></p>
+  </div></section>
+
+  <footer><div class="wrap">Dr. Erin Jacques &middot; Friday Live &middot; December 25 &middot; <a href="/lives" style="color:var(--faint);">All live sessions</a></div></footer>
+<script>
+  function copyPrompt(btn){
+    var el = btn.parentElement.querySelector('code');
+    if(!el) return;
+    navigator.clipboard.writeText(el.innerText).then(function(){
+      var o = btn.textContent; btn.textContent = 'Copied!';
+      setTimeout(function(){ btn.textContent = o; }, 1500);
+    });
+  }
+</script>
+</body>
+</html>
