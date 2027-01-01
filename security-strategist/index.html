@@ -198,7 +198,19 @@ Put the most serious first. Explain it in plain words. Don't change anything unt
       <li><b>User key:</b> tells Pushover whose phone to alert. It's on your Pushover dashboard.</li>
       <li><b>App token:</b> tells Pushover which app is sending the alert. You get it when you create an application in Pushover.</li>
     </ul>
-    <p>Anyone who has both could send alerts to your phone. Save them in Vercel under <b>Settings, Environment Variables</b>, and mark them as sensitive. Never put them in your code or paste them in a chat. <a href="/vercel-secrets"><b>See the Vercel Secrets training &rarr;</b></a></p>
+    <h3 class="sub">What to name them in Vercel</h3>
+    <p>Type each name exactly like this: all capitals, with underscores and no spaces. Your code looks for the exact name, so one wrong letter means the alarm can't find the key.</p>
+    <table class="did"><tr><th>Name (copy this)</th><th>Value (yours)</th></tr>
+      <tr><td><b style="word-break:break-word;">PUSHOVER_USER_KEY</b></td><td>The user key from your Pushover dashboard</td></tr>
+      <tr><td><b style="word-break:break-word;">PUSHOVER_APP_TOKEN</b></td><td>The app token from the application you create in Pushover. You can name the application "Website Alarm."</td></tr>
+    </table>
+    <ol class="steps">
+      <li>In Vercel, open your project, then <b>Settings</b>, then <b>Environment Variables</b>.</li>
+      <li>Add the name, paste in the value, and mark it as <b>Sensitive</b>.</li>
+      <li>Do the same for the second key, then save.</li>
+      <li><b>Redeploy your site.</b> New keys don't work until you do.</li>
+    </ol>
+    <p>Anyone who has both keys could send alerts to your phone, so never put them in your code or paste them in a chat. <a href="/vercel-secrets"><b>See the Vercel Secrets training &rarr;</b></a></p>
     <div class="promptbox"><div class="pl2">Build my alarm</div><code>Build me a security alarm for my website.
 
 First, look at my project. List every way someone can send something in: sign-up, login, password reset, forms, chatbots, connected apps and uploads. Tell me in plain words what normal activity looks like for each one.
@@ -212,7 +224,7 @@ Then build an alarm that checks every few minutes and alerts my phone when it se
 
 Rules:
 - Use Pushover for the phone alerts. Walk me through setting it up one step at a time.
-- Pushover gives me two keys, a user key and an app token. Store both as secret environment variables. Never put a key in my code or show it in this chat.
+- Pushover gives me two keys, a user key and an app token. Store them as secret environment variables named exactly PUSHOVER_USER_KEY and PUSHOVER_APP_TOKEN. If you need any other key, give me its exact name and tell me where to get it. Never put a key in my code or show it in this chat.
 - Protect the alarm so strangers can't run it.
 - Don't put anyone's personal information in the alerts.
 - Don't delete or block anything automatically. Alert me and let me decide.
