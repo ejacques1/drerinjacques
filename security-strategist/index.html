@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Think Like a Cybersecurity Strategist · Leveraging AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B1A2E; --navy2:#1a3658; --yellow:#FFD93D; --yellow-dark:#E8C12B;
+    --teal:#0DB4DB; --teal-dark:#0A8FAF; --cream:#FAF6EC; --text:#0B1A2E;
+    --soft:#4A5568; --faint:#718096; --line:#E2E8F0; --red:#C0392B;
+    --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --mono:ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#fff;color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+  section{padding:52px 0;border-top:1px solid var(--line);}
+  section.hero{border-top:none;padding:40px 0 40px;}
+  section.cream{background:var(--cream);border-top:none;}
+  .brand{padding:22px 0 0;font-weight:800;letter-spacing:.02em;font-size:1rem;color:var(--navy);}
+  .brand b{color:var(--teal-dark);}
+  .step{color:var(--teal-dark);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin-bottom:12px;}
+  h1{font-size:clamp(2.1rem,5.6vw,3.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.07;margin:0 0 16px;color:var(--navy);}
+  .hl{background:linear-gradient(180deg,transparent 58%,rgba(255,217,61,.75) 58%);padding:0 3px;}
+  h2{font-size:clamp(1.6rem,4.2vw,2.4rem);font-weight:800;letter-spacing:-.02em;margin:0 0 14px;color:var(--navy);}
+  .lead{font-size:clamp(1.18rem,2.6vw,1.5rem);color:var(--navy);font-weight:700;margin:0 0 10px;}
+  p{font-size:clamp(1.06rem,2.2vw,1.24rem);color:var(--soft);margin:0 0 14px;max-width:74ch;}
+  p b{color:var(--navy);}
+  .agenda{list-style:none;padding:0;margin:14px 0 0;counter-reset:ag;}
+  .agenda li{position:relative;padding:11px 0 11px 40px;font-size:clamp(1.1rem,2.3vw,1.32rem);color:var(--navy);font-weight:700;border-bottom:1px solid var(--line);}
+  .agenda li:last-child{border-bottom:none;}
+  .agenda li::before{counter-increment:ag;content:counter(ag);position:absolute;left:0;top:12px;width:26px;height:26px;background:var(--yellow);color:var(--navy);border-radius:50%;font-size:.85rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .prules{list-style:none;padding:0;margin:14px 0 0;}
+  .prules li{position:relative;padding:12px 0 12px 34px;border-bottom:1px solid var(--line);font-size:clamp(1.05rem,2.2vw,1.26rem);color:var(--soft);}
+  .prules li:last-child{border-bottom:none;}
+  .prules li b{color:var(--navy);}
+  .prules li::before{content:"";position:absolute;left:4px;top:20px;width:11px;height:11px;background:var(--yellow);border-radius:50%;}
+  .steps{list-style:none;padding:0;margin:14px 0 0;counter-reset:st;}
+  .steps li{position:relative;padding:12px 0 12px 40px;border-bottom:1px solid var(--line);font-size:clamp(1.05rem,2.2vw,1.26rem);color:var(--soft);}
+  .steps li:last-child{border-bottom:none;}
+  .steps li b{color:var(--navy);}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:13px;width:26px;height:26px;background:var(--yellow);color:var(--navy);border-radius:50%;font-size:.85rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .defn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 18px;margin:10px 0;}
+  .defn h4{margin:0 0 4px;color:var(--navy);font-size:1.14rem;font-weight:800;}
+  .defn p{margin:0;font-size:1.02rem;color:var(--soft);}
+  .defn .ex{color:var(--teal-dark);font-weight:700;font-size:.96rem;margin-top:7px;}
+  .note{background:var(--cream);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:16px 18px;margin:16px 0;font-size:1.05rem;color:var(--navy);font-weight:600;}
+  section.cream .note{background:#fff;}
+  .warn{background:#fdecea;border:1px solid #f5c6c0;border-left:5px solid var(--red);border-radius:12px;padding:16px 18px;margin:16px 0;font-size:1.05rem;color:var(--navy);font-weight:600;}
+  .countdown{background:var(--navy);border-radius:18px;padding:24px 26px;margin:20px 0 0;color:#fff;}
+  .countdown .big{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:800;line-height:1;color:var(--yellow);letter-spacing:-.02em;}
+  .countdown .cl{font-size:1.1rem;font-weight:700;color:#cbd5e0;margin-top:6px;}
+  .dates{list-style:none;padding:0;margin:14px 0 0;}
+  .dates li{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:clamp(1.02rem,2.1vw,1.2rem);color:var(--soft);}
+  .dates li:last-child{border-bottom:none;}
+  .dates .d{flex:none;width:122px;font-weight:800;color:var(--navy);}
+  .dates li b{color:var(--navy);}
+  .promptbox{background:var(--navy);border-radius:16px;padding:18px 20px;position:relative;margin:16px 0;}
+  .promptbox .pl2{color:var(--yellow);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;}
+  .promptbox code{color:#eaf1fb;font-family:var(--mono);font-size:.98rem;line-height:1.55;display:block;white-space:pre-wrap;padding-right:70px;}
+  .copy{position:absolute;top:16px;right:16px;background:var(--yellow);color:var(--navy);border:none;border-radius:8px;padding:7px 13px;font-weight:800;font-size:.82rem;cursor:pointer;font-family:var(--sans);}
+  .copy:active{transform:translateY(1px);}
+  .cmd{display:inline-block;background:#0f2748;color:#eaf1fb;font-family:var(--mono);border-radius:6px;padding:1px 8px;font-weight:700;font-size:.92em;}
+  .places{list-style:none;padding:0;margin:14px 0 0;counter-reset:pl;}
+  .places li{position:relative;padding:16px 0 16px 46px;border-bottom:1px solid var(--line);font-size:clamp(1.04rem,2.1vw,1.22rem);color:var(--soft);}
+  .places li:last-child{border-bottom:none;}
+  .places li b{color:var(--navy);}
+  .places li::before{counter-increment:pl;content:counter(pl);position:absolute;left:0;top:16px;width:30px;height:30px;background:var(--navy);color:var(--yellow);border-radius:50%;font-size:.95rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+  .btn{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:800;font-size:1.2rem;text-decoration:none;padding:14px 30px;border-radius:12px;margin-top:12px;box-shadow:0 8px 22px rgba(255,217,61,.4);}
+  .btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:none;margin-right:10px;}
+  .disc{font-size:.95rem;color:var(--faint);margin-top:6px;font-style:italic;}
+  footer{padding:34px 0 60px;color:var(--faint);font-size:.9rem;}
+  .rtable{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:clamp(.98rem,2vw,1.1rem);}
+  .rtable th{text-align:left;color:var(--navy);font-weight:800;padding:10px 10px 10px 0;border-bottom:2px solid var(--navy);}
+  .rtable td{vertical-align:top;padding:12px 10px 12px 0;border-bottom:1px solid var(--line);color:var(--soft);}
+  .rtable td b{color:var(--navy);}
+  .rtable a{color:var(--teal-dark);font-weight:700;}
+  @media(max-width:640px){.rtable thead{display:none}.rtable tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.rtable td{display:block;border:none;padding:3px 0}}
+  blockquote.bq{margin:14px 0;padding:4px 0 4px 20px;border-left:4px solid var(--yellow);font-size:clamp(1.04rem,2.1vw,1.2rem);color:var(--navy);font-style:italic;}
+  blockquote.bq cite{display:block;font-style:normal;font-size:.85rem;color:var(--faint);margin-top:6px;}
+  .bank{margin:30px 0 0;}
+  .bank h3,.co h3,.build h3{font-size:1.3rem;font-weight:800;color:var(--navy);margin:0 0 4px;}
+  .bank .when{font-size:.95rem;color:var(--faint);margin:0 0 6px;}
+  .co{margin:28px 0 0;padding-bottom:20px;border-bottom:1px solid var(--line);}
+  .co:last-child{border-bottom:none;}
+  .src{font-size:.85rem;color:var(--faint);}
+  .src a{color:var(--faint);}
+  .build{margin:34px 0 0;padding-bottom:24px;border-bottom:1px solid var(--line);}
+  .build:last-of-type{border-bottom:none;}
+  .build dl{margin:10px 0 0;display:grid;grid-template-columns:150px 1fr;gap:8px 18px;}
+  .build dt{font-weight:800;color:var(--navy);font-size:1.02rem;}
+  .build dd{margin:0;color:var(--soft);font-size:clamp(1rem,2vw,1.14rem);}
+  .build dd.safe{color:var(--navy);font-weight:600;}
+  @media(max-width:640px){.build dl{grid-template-columns:1fr;gap:2px}.build dd{margin-bottom:8px}}
+  .flowline{font-size:clamp(1.25rem,3vw,1.7rem);font-weight:800;color:var(--navy);line-height:1.35;margin:18px 0;}
+  .flowline span{color:var(--teal-dark);}
+</style>
+<style>
+  .defs{list-style:none;padding:0;margin:18px 0;}
+  .defs li{padding:12px 0;border-bottom:1px solid var(--line);font-size:1.08rem;color:var(--soft);}
+  .defs li b{color:var(--navy);display:inline-block;min-width:90px;}
+  .good{color:var(--soft);font-size:1.02rem;margin:10px 0 0;}
+  .good b{color:var(--teal-dark);}
+  .did{width:100%;border-collapse:collapse;margin:18px 0;background:#fff;font-size:1.04rem;}
+  .did th{background:var(--navy);color:#fff;text-align:left;padding:13px 16px;}
+  .did td{width:50%;border:1px solid var(--line);padding:14px 16px;vertical-align:top;color:var(--soft);line-height:1.5;}
+  .did td b{color:var(--navy);}
+  @media(max-width:560px){.did td,.did th{padding:10px 11px;font-size:.95rem}}
+  h3.sub{margin-top:28px;font-size:1.3rem;color:var(--navy);}
+</style>
+</head>
+<body>
+<div style="background:#081d3a;color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:14px;padding:11px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.14);">
+  <a href="/demand-gap" style="color:#F4B02E;text-decoration:none;font-weight:800;">&larr; Dec 25 &middot; Demand Gap</a>
+  <a href="/lives" style="color:#fff;text-decoration:none;font-weight:800;">&#9776; All Live Sessions</a>
+  <span style="color:#6f83a0;font-weight:700;">Friday Live &middot; Protect It + Launch</span>
+</div>
+  <div class="wrap"><div class="brand">Dr. Erin Jacques &middot; <b>Friday Live</b></div></div>
+
+  <section class="hero"><div class="wrap">
+    <div class="step">Friday Live &middot; January 1</div>
+    <h1>Think like a <span class="hl">cybersecurity strategist</span>.</h1>
+    <p class="lead">On December 29, a script hit my database about 20,000 times in under two hours.</p>
+    <p>Today I'll show you what they tried, what happened each time, and how to protect your own site. Then we repeat last week's training: find where demand is higher than supply, and build a website for it.</p>
+    <ul class="agenda">
+      <li><a href="#attack" style="color:inherit;text-decoration:none;">What happened</a></li>
+      <li><a href="#table" style="color:inherit;text-decoration:none;">What they did, what happened</a></li>
+      <li><a href="#strategist" style="color:inherit;text-decoration:none;">The strategist mindset</a></li>
+      <li><a href="#start" style="color:inherit;text-decoration:none;">Find the gap and build your site (7 steps)</a></li>
+      <li><a href="#protect" style="color:inherit;text-decoration:none;">Protect your own site</a></li>
+      <li><a href="#alarm" style="color:inherit;text-decoration:none;">Build your own security alarm</a></li>
+    </ul>
+  </div></section>
+
+  <section class="cream" id="attack"><div class="wrap">
+    <div class="step">Part 1: the attack</div>
+    <h2>What happened.</h2>
+    <div class="countdown"><div class="big">20,000</div><div class="cl">requests from about 5:08 to 6:53 AM, or about 3 every second. About 19,000 were refused.</div></div>
+    <p>A request is one question or command sent to the database, like "show me this person's profile." A script was sending them automatically.</p>
+    <h3 class="sub">How we could tell it was an attack</h3>
+    <ul class="steps">
+      <li>About 95 wrong passwords in about 3 minutes</li>
+      <li>Internet addresses that kept changing countries</li>
+      <li>Fake accounts with throwaway emails and names like "pentest" and "probe"</li>
+      <li>Thousands of automated requests that skipped the website and went straight to the database</li>
+    </ul>
+  </div></section>
+
+  <section id="table"><div class="wrap">
+    <div class="step">The report</div>
+    <h2>What they did, what happened.</h2>
+    <table class="did"><tr><th>What they did</th><th>What happened</th></tr><tr><td><b>Flooded the database:</b> about 20,000 requests in under two hours</td><td>About 19,000 were refused. We found no sign that anyone read member data.</td></tr><tr><td><b>Guessed passwords:</b> about 200 tries, about 95 of them in 3 minutes</td><td>None worked. I added a human check.</td></tr><tr><td><b>Created accounts:</b> 11 fakes</td><td>I deleted them and paused sign-ups.</td></tr><tr><td><b>Used throwaway emails:</b> free temporary inboxes like Mailinator and Maildrop, which can still receive a sign-up code</td><td>They got in as new members. A confirmed email only proves someone can open that inbox, not that they're a real person.</td></tr><tr><td><b>Searched for other people's information</b> from inside those accounts</td><td>They got back nothing, or only their own test data.</td></tr><tr><td><b>Tried to give themselves a paid plan</b></td><td>Refused.</td></tr><tr><td><b>Sent hidden code</b> through the questions box</td><td>It never ran. The box now requires sign-in.</td></tr><tr><td><b>Added 22 fake leads</b> through my email chatbot</td><td>I deleted them.</td></tr><tr><td><b>Registered 8 fake apps</b> that asked to connect</td><td>No one approved them. I deleted them, and unknown apps are now removed automatically.</td></tr><tr><td><b>Kept switching internet addresses</b> across different countries</td><td>Blocking one address wouldn't have stopped them, so I protected each way in.</td></tr></table>
+    <p>When one way in closed, they tried another.</p>
+    <div class="note">Throwaway emails: block known providers at sign-up, and use an email-checking service for the ones you're not sure about.</div>
+  </div></section>
+
+  <section class="cream" id="strategist"><div class="wrap">
+    <div class="step">The lesson</div>
+    <h2>Every door you open is a risk you have to manage.</h2>
+    <p>I used to think of cybersecurity as one thing. Now I see it as strategy, and it's a lot like research: every strength has a weakness. You need sign-ups to get members, so you decide who gets in, how far they can go, and how you'd know if something went wrong.</p>
+    <p>Keep that in mind as you build today. The website in Step 5 has a form, and a form is a door.</p>
+  </div></section>
+
+  <section id="start"><div class="wrap">
+    <div class="step">Part 2: find where demand is higher than supply</div>
+    <h2>Before you start.</h2>
+    <p>Look for a service lots of people want in a place where few businesses offer it. Then build a simple website that answers those people, so they contact you.</p>
+    <ul class="defs">
+      <li><b>Demand</b> is how many people are searching for a service in that place.</li>
+      <li><b>Supply</b> is how many businesses in that place offer it.</li>
+      <li><b>The gap</b> is where demand is high and supply is low.</li>
+    </ul>
+    <p>You can keep the leads for your own business or sell them to a business that does the work.</p>
+    <p>These prompts work in <a href="https://grok.com">Grok</a>, <a href="https://claude.ai">Claude</a> or <a href="https://chatgpt.com">ChatGPT</a>. Pick one and stay in the same chat the whole way through, so it remembers what it found.</p>
+    <ol class="steps">
+      <li><b>Turn on web search.</b> Without it, the AI may guess at the numbers.</li>
+      <li><b>Pick your industry.</b> It could be home repair, wellness, pets, tutoring or anything else. If you don't have one, write "any industry."</li>
+      <li><b>Pick your place.</b> Use your city and state, or anywhere you want to look.</li>
+    </ol>
+    <div class="note">In each prompt, change the words in [BRACKETS] before you send it.</div>
+  </div></section>
+
+  <section class="cream" id="step1"><div class="wrap">
+    <div class="step">Step 1</div>
+    <h2>Find the gap.</h2>
+    <div class="promptbox"><div class="pl2">Find the gap</div><code>I want you to find a place and a service in [YOUR INDUSTRY] that has more demand than supply.
+
+Demand means how many people are searching for that service in that place. Supply means how many businesses there offer it.
+
+Look in [YOUR CITY, STATE] and the towns around it. Check as many combinations of town and service as you can. Give me the top 25 where a lot of people are searching and few businesses offer it.
+
+Do all the research yourself. Don't send me to another tool.
+
+Put them in a table, ranked. For each one, show me:
+- the exact words people type most when they search for it
+- the demand: how many searches a month, or your best estimate
+- the supply: how many businesses offer it
+- how many searches there are for each business
+- your evidence, with links
+- how sure you are: high, medium or low</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <p class="good"><b>A good answer</b> shows a lot of searches for each business, and links that back it up.</p>
+  </div></section>
+
+  <section id="step2"><div class="wrap">
+    <div class="step">Step 2</div>
+    <h2>Make it prove the gap is real.</h2>
+    <div class="promptbox"><div class="pl2">Prove it</div><code>Prove to me that your top 3 are real. For each one, show me:
+
+1. Evidence of demand: published search numbers, what Google suggests when people type it, questions people ask online, recent reviews, waitlists or job posts. Include links.
+2. Evidence of supply: the name and link of every business that offers it in that town or close enough to serve it.
+3. A comparison: how many businesses offer it in another town about the same size.
+
+If the evidence is weak, drop it and check the next one on your list.
+
+Then pick the winner. Tell me the place, the service, the exact words people type most, and why it won.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <p class="good"><b>A good answer</b> names real businesses and real questions you can click on. Open a few of the links to make sure they say what the AI says they do.</p>
+  </div></section>
+
+  <section class="cream" id="step3"><div class="wrap">
+    <div class="step">Steps 3 and 4</div>
+    <h2>Get the best web address.</h2>
+    <div class="promptbox"><div class="pl2">Web address ideas</div><code>Use the winner you picked. Give me 10 web addresses made from the name of the town and the exact words people type most, like TownService.com.
+
+Put the closest match to the search first. Keep them easy to spell. Leave out any that use the name of a business that already exists. Check which ones look available, and tell me which one to buy first.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <h3 class="sub">Buy the web address</h3>
+    <ol class="steps">
+      <li>Go to <a href="https://www.godaddy.com">GoDaddy</a> and type in the AI's first pick.</li>
+      <li>If it's taken, try the next one on your list.</li>
+      <li>Check the price for the first year and the price when it renews.</li>
+      <li>Buy only the web address. You don't need the extras to get started.</li>
+    </ol>
+  </div></section>
+
+  <section id="step5"><div class="wrap">
+    <div class="step">Step 5</div>
+    <h2>Build a website that gets found.</h2>
+    <div class="promptbox"><div class="pl2">Build the website</div><code>Build me a website for the winner you picked. My web address is [YOUR WEB ADDRESS].
+
+Optimize it for Google (SEO) and for AI answers in ChatGPT, Claude and Grok (AEO). Use the exact words people search and everything else you found in this chat.
+
+Include:
+- frequently asked questions, using the real questions people ask, with short, clear answers
+- a button to call [YOUR PHONE NUMBER]
+- a form that sends their information to [YOUR EMAIL]
+- a line that says [CHOOSE ONE: "We do this work ourselves" / "We connect you with a local business that does this work"]
+
+Don't make up reviews, prices, licenses or years in business.
+
+When it's done, walk me through putting it online, one step at a time.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <h3 class="sub">Then have the AI check its own work</h3>
+    <div class="promptbox"><div class="pl2">Check its work</div><code>Check the website you just made. What would stop it from showing up on Google or in AI answers? Fix those things.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <div class="note">Before you share it, open it on your phone, tap the call button and send yourself a test through the form.</div>
+  </div></section>
+
+  <section class="cream" id="step6"><div class="wrap">
+    <div class="step">Step 6</div>
+    <h2>Add a free lead magnet.</h2>
+    <p>Most people won't call the first time they visit. Give them something free that helps them right now, and they'll leave their email to get it. In the same chat, send this:</p>
+    <div class="promptbox"><div class="pl2">Lead magnet idea</div><code>Most people who visit my website won't be ready to call yet. Use the questions they ask most to come up with a free AI coach that would help them right now.
+
+Describe it in one sentence I can paste into ChatifyIT, like this: "Build me a free AI coach that helps [WHO] with [WHAT]." Then write the words for the button on my website.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <ol class="steps">
+      <li>Go to <a href="https://chatifyit.com">ChatifyIT</a> and paste in the sentence. It builds your lead magnet and asks people for their email.</li>
+      <li>Try it yourself, then copy the link.</li>
+      <li>Go back to your chat and send: "Add a button near the top of my website that opens this link: [YOUR CHATIFYIT LINK]."</li>
+    </ol>
+    <p>Now you can follow up by email with the people who weren't ready to call.</p>
+  </div></section>
+
+  <section id="step7"><div class="wrap">
+    <div class="step">Step 7</div>
+    <h2>Get people to it.</h2>
+    <div class="promptbox"><div class="pl2">First visitors</div><code>Help me get the first people to this website.
+
+1. Find the local groups, pages and places where people are asking for this service now. Include links.
+2. Write 3 helpful posts I can share there. Answer a question first and mention the website second.
+3. Give me 10 more questions people are asking, and write a page for each one.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <div class="note">Showing up on Google can take weeks or longer, so start with the local groups. Read each group's rules before you post.</div>
+  </div></section>
+
+  <section class="cream" id="lead"><div class="wrap">
+    <div class="step">When a lead comes in</div>
+    <h2>Keep it or sell it.</h2>
+    <p>This is the only step that changes, depending on what you want to do with the lead.</p>
+    <h3 class="sub">If you're keeping it</h3>
+    <div class="promptbox"><div class="pl2">Reply to the lead</div><code>Someone contacted me about [SERVICE] in [TOWN]. They said: [PASTE THEIR MESSAGE].
+
+Write a short, friendly reply that answers their question and offers two times to talk.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <h3 class="sub">If you're selling it</h3>
+    <p>Find the business before you share your website, so people get a real answer when they reach out.</p>
+    <div class="promptbox"><div class="pl2">Find a buyer</div><code>I have a website that brings in people looking for [SERVICE] in [TOWN]. I want to send them to one good local business for a flat monthly fee.
+
+1. List the businesses that could do this work, with links, reviews and how to contact them.
+2. Tell me which 5 to talk to first and why.
+3. Write a short message to each one. Offer to send the first few leads free so they can see if they're good.
+4. Tell me what to ask before I agree on a price.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+    <div class="warn">Tell people on the website that you'll pass their information to a local business. Some services need a license, so check that the business has one.</div>
+  </div></section>
+
+  <section id="protect"><div class="wrap">
+    <div class="step">Part 3: protect it</div>
+    <h2>Protect your own site.</h2>
+    <ol class="steps">
+      <li><b>Turn on your website's protection in Vercel.</b> Vercel blocks large traffic floods automatically on every plan. In your project, open <b>Firewall</b> to turn on Bot Protection, which challenges automated visitors. Use Attack Mode during an attack.</li>
+      <li><b>Lock your database.</b> Vercel doesn't do this part. In Supabase, turn on Row Level Security, with rules that let people see only their own information.</li>
+      <li><b>Add a human check</b> to sign-up, login and password reset. Turn it on inside Supabase too, so scripts can't go around your page.</li>
+      <li><b>Set up an alert on your phone.</b> The prompt is in the next section.</li>
+      <li><b>Run the security check below</b> before you share your site.</li>
+    </ol>
+    <div class="warn">You need more than one layer. These 20,000 requests went straight to the database, so a website firewall would never have seen them.</div>
+    <div class="promptbox"><div class="pl2">Check my site</div><code>Look at my website and everything connected to it. List everything it allows: sign-ups, logins, forms, uploads, chatbots, connected apps and saved data.
+
+For each one, tell me:
+- how someone could misuse it
+- whether it's protected now, and how you checked
+- how to protect it
+- how I would know if someone was misusing it
+
+Put the most serious first. Explain it in plain words. Don't change anything until I say yes, and never show a password or key in this chat.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+  </div></section>
+
+  <section class="cream" id="alarm"><div class="wrap">
+    <div class="step">Your alarm</div>
+    <h2>Build your own security alarm.</h2>
+    <p>Vercel's firewall watches the traffic coming to your website. Your own alarm watches what's happening inside it, like ten new accounts in five minutes, and alerts your phone through <a href="https://pushover.net">Pushover</a>.</p>
+    <h3 class="sub">The two keys you'll need</h3>
+    <p>A key is a secret code that lets your website send alerts through Pushover. You get two:</p>
+    <ul class="defs">
+      <li><b>User key:</b> tells Pushover whose phone to alert. It's on your Pushover dashboard.</li>
+      <li><b>App token:</b> tells Pushover which app is sending the alert. You get it when you create an application in Pushover.</li>
+    </ul>
+    <p>Anyone who has both could send alerts to your phone. Save them in Vercel under <b>Settings, Environment Variables</b>, and mark them as sensitive. Never put them in your code or paste them in a chat. <a href="/vercel-secrets"><b>See the Vercel Secrets training &rarr;</b></a></p>
+    <div class="promptbox"><div class="pl2">Build my alarm</div><code>Build me a security alarm for my website.
+
+First, look at my project. List every way someone can send something in: sign-up, login, password reset, forms, chatbots, connected apps and uploads. Tell me in plain words what normal activity looks like for each one.
+
+Then build an alarm that checks every few minutes and alerts my phone when it sees:
+- a burst of new accounts
+- a burst of password resets or failed logins, if my system records them
+- a flood of messages, form entries or chatbot leads
+- an app I don't recognize trying to connect
+- a new sign-in to my admin account
+
+Rules:
+- Use Pushover for the phone alerts. Walk me through setting it up one step at a time.
+- Pushover gives me two keys, a user key and an app token. Store both as secret environment variables. Never put a key in my code or show it in this chat.
+- Protect the alarm so strangers can't run it.
+- Don't put anyone's personal information in the alerts.
+- Don't delete or block anything automatically. Alert me and let me decide.
+- Email me if the alarm itself stops running.
+- Check whether my hosting plan can run something every few minutes. If it can't, tell me my options and the cost before you build.
+
+Show me your plan first and wait for my yes. When it's built, send a test alert to my phone.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="step">Your challenge</div>
+    <h2>Your turn.</h2>
+    <ul class="steps">
+      <li>Your gap found and proven</li>
+      <li>Your web address bought</li>
+      <li>Your website live with a call button, a form and a lead magnet</li>
+      <li>Your security check run before you share it</li>
+      <li>Your alarm sending a test alert to your phone</li>
+    </ul>
+    <a class="btn" href="https://skool.com/leveragingai/about">Join the community &rarr;</a>
+    <p style="margin-top:22px;">Missed a week? <a href="/lives"><b>See all past live sessions &rarr;</b></a></p>
+  </div></section>
+
+  <footer><div class="wrap">Dr. Erin Jacques &middot; Friday Live &middot; January 1 &middot; <a href="/lives" style="color:var(--faint);">All live sessions</a></div></footer>
+<script>
+  function copyPrompt(btn){
+    var el = btn.parentElement.querySelector('code');
+    if(!el) return;
+    navigator.clipboard.writeText(el.innerText).then(function(){
+      var o = btn.textContent; btn.textContent = 'Copied!';
+      setTimeout(function(){ btn.textContent = o; }, 1500);
+    });
+  }
+</script>
+</body>
+</html>
