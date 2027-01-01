@@ -131,9 +131,9 @@
       <li><a href="#attack" style="color:inherit;text-decoration:none;">What happened</a></li>
       <li><a href="#table" style="color:inherit;text-decoration:none;">What they did, what happened</a></li>
       <li><a href="#strategist" style="color:inherit;text-decoration:none;">The strategist mindset</a></li>
-      <li><a href="#start" style="color:inherit;text-decoration:none;">Find the gap and build your site (7 steps)</a></li>
       <li><a href="#protect" style="color:inherit;text-decoration:none;">Protect your own site</a></li>
       <li><a href="#alarm" style="color:inherit;text-decoration:none;">Build your own security alarm</a></li>
+      <li><a href="#start" style="color:inherit;text-decoration:none;">Find the gap and build your site (7 steps)</a></li>
     </ul>
   </div></section>
 
@@ -163,7 +163,63 @@
     <div class="step">The lesson</div>
     <h2>Every door you open is a risk you have to manage.</h2>
     <p>I used to think of cybersecurity as one thing. Now I see it as strategy, and it's a lot like research: every strength has a weakness. You need sign-ups to get members, so you decide who gets in, how far they can go, and how you'd know if something went wrong.</p>
-    <p>Keep that in mind as you build today. The website in Step 5 has a form, and a form is a door.</p>
+    <p>Here is how to manage yours. Use these steps and both prompts on any site you have now, and on the one you build in Part 2.</p>
+  </div></section>
+
+  <section id="protect"><div class="wrap">
+    <div class="step">Protect it</div>
+    <h2>Protect your own site.</h2>
+    <ol class="steps">
+      <li><b>Turn on your website's protection in Vercel.</b> Vercel blocks large traffic floods automatically on every plan. In your project, open <b>Firewall</b> to turn on Bot Protection, which challenges automated visitors. Use Attack Mode during an attack.</li>
+      <li><b>Lock your database.</b> Vercel doesn't do this part. In Supabase, turn on Row Level Security, with rules that let people see only their own information.</li>
+      <li><b>Add a human check</b> to sign-up, login and password reset. Turn it on inside Supabase too, so scripts can't go around your page.</li>
+      <li><b>Set up an alert on your phone.</b> The prompt is in the next section.</li>
+      <li><b>Run the security check below</b> before you share your site.</li>
+    </ol>
+    <div class="warn">You need more than one layer. These 20,000 requests went straight to the database, so a website firewall would never have seen them.</div>
+    <div class="promptbox"><div class="pl2">Check my site</div><code>Look at my website and everything connected to it. List everything it allows: sign-ups, logins, forms, uploads, chatbots, connected apps and saved data.
+
+For each one, tell me:
+- how someone could misuse it
+- whether it's protected now, and how you checked
+- how to protect it
+- how I would know if someone was misusing it
+
+Put the most serious first. Explain it in plain words. Don't change anything until I say yes, and never show a password or key in this chat.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
+  </div></section>
+
+  <section class="cream" id="alarm"><div class="wrap">
+    <div class="step">Your alarm</div>
+    <h2>Build your own security alarm.</h2>
+    <p>Vercel's firewall watches the traffic coming to your website. Your own alarm watches what's happening inside it, like ten new accounts in five minutes, and alerts your phone through <a href="https://pushover.net">Pushover</a>.</p>
+    <h3 class="sub">The two keys you'll need</h3>
+    <p>A key is a secret code that lets your website send alerts through Pushover. You get two:</p>
+    <ul class="defs">
+      <li><b>User key:</b> tells Pushover whose phone to alert. It's on your Pushover dashboard.</li>
+      <li><b>App token:</b> tells Pushover which app is sending the alert. You get it when you create an application in Pushover.</li>
+    </ul>
+    <p>Anyone who has both could send alerts to your phone. Save them in Vercel under <b>Settings, Environment Variables</b>, and mark them as sensitive. Never put them in your code or paste them in a chat. <a href="/vercel-secrets"><b>See the Vercel Secrets training &rarr;</b></a></p>
+    <div class="promptbox"><div class="pl2">Build my alarm</div><code>Build me a security alarm for my website.
+
+First, look at my project. List every way someone can send something in: sign-up, login, password reset, forms, chatbots, connected apps and uploads. Tell me in plain words what normal activity looks like for each one.
+
+Then build an alarm that checks every few minutes and alerts my phone when it sees:
+- a burst of new accounts
+- a burst of password resets or failed logins, if my system records them
+- a flood of messages, form entries or chatbot leads
+- an app I don't recognize trying to connect
+- a new sign-in to my admin account
+
+Rules:
+- Use Pushover for the phone alerts. Walk me through setting it up one step at a time.
+- Pushover gives me two keys, a user key and an app token. Store both as secret environment variables. Never put a key in my code or show it in this chat.
+- Protect the alarm so strangers can't run it.
+- Don't put anyone's personal information in the alerts.
+- Don't delete or block anything automatically. Alert me and let me decide.
+- Email me if the alarm itself stops running.
+- Check whether my hosting plan can run something every few minutes. If it can't, tell me my options and the cost before you build.
+
+Show me your plan first and wait for my yes. When it's built, send a test alert to my phone.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
   </div></section>
 
   <section id="start"><div class="wrap">
@@ -300,62 +356,6 @@ Write a short, friendly reply that answers their question and offers two times t
 3. Write a short message to each one. Offer to send the first few leads free so they can see if they're good.
 4. Tell me what to ask before I agree on a price.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
     <div class="warn">Tell people on the website that you'll pass their information to a local business. Some services need a license, so check that the business has one.</div>
-  </div></section>
-
-  <section id="protect"><div class="wrap">
-    <div class="step">Part 3: protect it</div>
-    <h2>Protect your own site.</h2>
-    <ol class="steps">
-      <li><b>Turn on your website's protection in Vercel.</b> Vercel blocks large traffic floods automatically on every plan. In your project, open <b>Firewall</b> to turn on Bot Protection, which challenges automated visitors. Use Attack Mode during an attack.</li>
-      <li><b>Lock your database.</b> Vercel doesn't do this part. In Supabase, turn on Row Level Security, with rules that let people see only their own information.</li>
-      <li><b>Add a human check</b> to sign-up, login and password reset. Turn it on inside Supabase too, so scripts can't go around your page.</li>
-      <li><b>Set up an alert on your phone.</b> The prompt is in the next section.</li>
-      <li><b>Run the security check below</b> before you share your site.</li>
-    </ol>
-    <div class="warn">You need more than one layer. These 20,000 requests went straight to the database, so a website firewall would never have seen them.</div>
-    <div class="promptbox"><div class="pl2">Check my site</div><code>Look at my website and everything connected to it. List everything it allows: sign-ups, logins, forms, uploads, chatbots, connected apps and saved data.
-
-For each one, tell me:
-- how someone could misuse it
-- whether it's protected now, and how you checked
-- how to protect it
-- how I would know if someone was misusing it
-
-Put the most serious first. Explain it in plain words. Don't change anything until I say yes, and never show a password or key in this chat.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
-  </div></section>
-
-  <section class="cream" id="alarm"><div class="wrap">
-    <div class="step">Your alarm</div>
-    <h2>Build your own security alarm.</h2>
-    <p>Vercel's firewall watches the traffic coming to your website. Your own alarm watches what's happening inside it, like ten new accounts in five minutes, and alerts your phone through <a href="https://pushover.net">Pushover</a>.</p>
-    <h3 class="sub">The two keys you'll need</h3>
-    <p>A key is a secret code that lets your website send alerts through Pushover. You get two:</p>
-    <ul class="defs">
-      <li><b>User key:</b> tells Pushover whose phone to alert. It's on your Pushover dashboard.</li>
-      <li><b>App token:</b> tells Pushover which app is sending the alert. You get it when you create an application in Pushover.</li>
-    </ul>
-    <p>Anyone who has both could send alerts to your phone. Save them in Vercel under <b>Settings, Environment Variables</b>, and mark them as sensitive. Never put them in your code or paste them in a chat. <a href="/vercel-secrets"><b>See the Vercel Secrets training &rarr;</b></a></p>
-    <div class="promptbox"><div class="pl2">Build my alarm</div><code>Build me a security alarm for my website.
-
-First, look at my project. List every way someone can send something in: sign-up, login, password reset, forms, chatbots, connected apps and uploads. Tell me in plain words what normal activity looks like for each one.
-
-Then build an alarm that checks every few minutes and alerts my phone when it sees:
-- a burst of new accounts
-- a burst of password resets or failed logins, if my system records them
-- a flood of messages, form entries or chatbot leads
-- an app I don't recognize trying to connect
-- a new sign-in to my admin account
-
-Rules:
-- Use Pushover for the phone alerts. Walk me through setting it up one step at a time.
-- Pushover gives me two keys, a user key and an app token. Store both as secret environment variables. Never put a key in my code or show it in this chat.
-- Protect the alarm so strangers can't run it.
-- Don't put anyone's personal information in the alerts.
-- Don't delete or block anything automatically. Alert me and let me decide.
-- Email me if the alarm itself stops running.
-- Check whether my hosting plan can run something every few minutes. If it can't, tell me my options and the cost before you build.
-
-Show me your plan first and wait for my yes. When it's built, send a test alert to my phone.</code><button class="copy" onclick="copyPrompt(this)">Copy</button></div>
   </div></section>
 
   <section><div class="wrap">
